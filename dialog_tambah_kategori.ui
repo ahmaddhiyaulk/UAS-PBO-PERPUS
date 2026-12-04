@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DialogTambahKategori</class>
+ <widget class="QDialog" name="DialogTambahKategori">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>430</width>
+    <height>360</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Tambah Kategori</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #FFFFFF;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+QLabel#dialogTitle {
+    color: #1E293B;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+QLabel#dialogSubtitle {
+    color: #64748B;
+    font-size: 12px;
+}
+
+QLabel.fieldLabel {
+    color: #334155;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QLineEdit, QPlainTextEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QLineEdit:focus, QPlainTextEdit:focus {
+    border: 1.5px solid #18498B;
+}
+
+QLineEdit#inputKodeKategori {
+    background-color: #F1F5F9;
+    color: #64748B;
+}
+
+QPushButton#btnBatal {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnBatal:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+QPushButton#btnSimpan {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnSimpan:hover {
+    background-color: #133B70;
+}
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>22</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>22</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="headerLayout">
+     <property name="spacing">
+      <number>2</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="dialogTitle">
+       <property name="text">
+        <string>Tambah Kategori</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="dialogSubtitle">
+       <property name="text">
+        <string>Isi data kategori buku baru, lalu klik Simpan.</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupKode">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblKode">
+       <property name="text">
+        <string>Kode Kategori</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputKodeKategori">
+       <property name="text">
+        <string>KAT-007</string>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupNama">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblNama">
+       <property name="text">
+        <string>Nama Kategori</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputNamaKategori">
+       <property name="placeholderText">
+        <string>Masukkan nama kategori</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupKeterangan">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblKeterangan">
+       <property name="text">
+        <string>Keterangan</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPlainTextEdit" name="inputKeterangan">
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>76</height>
+        </size>
+       </property>
+       <property name="placeholderText">
+        <string>Deskripsi singkat kategori (opsional)</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>8</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonRowLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btnBatal">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>Batal</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSimpan">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string> Simpan</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>icons/save.svg</normaloff>icons/save.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>15</width>
+         <height>15</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

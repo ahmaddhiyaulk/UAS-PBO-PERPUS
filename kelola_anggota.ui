@@ -1,0 +1,1544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>KelolaAnggotaWindow</class>
+ <widget class="QMainWindow" name="KelolaAnggotaWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Sistem Informasi Perpustakaan Polinema - Kelola Data Anggota</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #F4F6F9;
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+}
+
+/* Sidebar */
+QFrame#sidebarFrame {
+    background-color: #18498B;
+    border: none;
+}
+
+QFrame#logoBox {
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+QLabel#brandTitle {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+QLabel#brandSub {
+    color: #BFDBFE;
+    font-size: 11px;
+}
+
+QLabel#menuSectionLabel {
+    color: #93C5FD;
+    font-size: 11px;
+    font-weight: bold;
+    padding-left: 12px;
+}
+
+QPushButton.navBtn {
+    background-color: transparent;
+    color: #E2E8F0;
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 13px;
+}
+
+QPushButton.navBtn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+QPushButton#btnKelolaAnggota {
+    background-color: #2B5FA3;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-left: 3px solid #FFFFFF;
+    border-radius: 0px 4px 4px 0px;
+}
+
+QPushButton#btnKeluar {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+QPushButton#btnKeluar:hover {
+    background-color: #12386C;
+    border-color: #FFFFFF;
+}
+
+/* Header */
+QLabel#pageTitle {
+    color: #1E293B;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QLabel#pageSubtitle {
+    color: #64748B;
+    font-size: 13px;
+}
+
+QPushButton#btnTambahAnggota {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnTambahAnggota:hover {
+    background-color: #133B70;
+}
+
+QPushButton#btnProfile {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#btnProfile:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+/* Stat Cards */
+QFrame.statCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-radius: 6px;
+}
+
+QLabel.statTitle {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel.statValue {
+    color: #0F172A;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel.statDesc {
+    color: #64748B;
+    font-size: 11px;
+}
+
+QFrame.iconBadge {
+    background-color: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 6px;
+}
+
+/* Main Card */
+QFrame#mainCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-radius: 6px;
+}
+
+QLabel#cardTitle {
+    color: #1E293B;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLineEdit#inputCariAnggota {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QLineEdit#inputCariAnggota:focus {
+    border: 1.5px solid #18498B;
+}
+
+QComboBox#comboFilterProdi {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QComboBox#comboFilterProdi:focus {
+    border: 1.5px solid #18498B;
+}
+
+/* Table */
+QTableWidget#tableAnggota {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    gridline-color: #E2E8F0;
+    color: #334155;
+    font-size: 13px;
+    selection-background-color: #DCE6F7;
+    selection-color: #0F172A;
+}
+
+QHeaderView::section {
+    background-color: #F1F5F9;
+    color: #334155;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 9px 10px;
+    border: none;
+    border-bottom: 1px solid #CBD5E1;
+    border-right: 1px solid #E2E8F0;
+}
+
+/* Pagination */
+QLabel#lblInfoHalaman {
+    color: #64748B;
+    font-size: 12px;
+}
+
+QPushButton.pageBtn {
+    background-color: #F8FAFC;
+    color: #64748B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+QPushButton.pageBtn:hover {
+    background-color: #E2E8F0;
+    color: #1E293B;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>245</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>245</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="brandHeaderLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="logoBox">
+           <property name="minimumSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <layout class="QHBoxLayout" name="logoBoxLayout">
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="logoIconLabel">
+              <property name="pixmap">
+               <pixmap>../../OneDrive/Documents/Logo Polinema.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="margin">
+               <number>-3</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="brandTextLayout">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="brandTitle">
+             <property name="text">
+              <string>PERPUSTAKAAN</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="brandSub">
+             <property name="text">
+              <string>POLINEMA - ADMIN</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="verticalSpacerTop">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>18</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="menuSectionLabel">
+         <property name="text">
+          <string>MENU UTAMA</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDashboard">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Dashboard Admin</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/dashboard.svg</normaloff>icons/dashboard.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaBuku">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Data Buku</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/book.svg</normaloff>icons/book.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaKategori">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Kategori</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/category.svg</normaloff>icons/category.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaAnggota">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Data Anggota</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/users_active.svg</normaloff>icons/users_active.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnTransaksi">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Transaksi Pinjam &amp; Kembali</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/swap.svg</normaloff>icons/swap.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDendaLaporan">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Denda dan Laporan</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/report.svg</normaloff>icons/report.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacerSidebar">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKeluar">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string> Keluar</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/logout.svg</normaloff>icons/logout.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="contentAreaWidget" native="true">
+      <layout class="QVBoxLayout" name="contentVerticalLayout">
+       <property name="spacing">
+        <number>18</number>
+       </property>
+       <property name="leftMargin">
+        <number>28</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>28</number>
+       </property>
+       <property name="bottomMargin">
+        <number>22</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="headerRowLayout">
+         <item>
+          <layout class="QVBoxLayout" name="headerTitleGroup">
+           <property name="spacing">
+            <number>3</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="pageTitle">
+             <property name="text">
+              <string>Kelola Data Anggota</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="pageSubtitle">
+             <property name="text">
+              <string>Daftarkan anggota baru dan cari data anggota Perpustakaan Polinema</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="horizontalSpacerHeader">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="headerActionsLayout">
+           <property name="spacing">
+            <number>10</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="btnTambahAnggota">
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string> Tambah Anggota</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>icons/plus.svg</normaloff>icons/plus.svg</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>15</width>
+               <height>15</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnProfile">
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string> Admin Petugas</string>
+             </property>
+             <property name="icon">
+              <iconset>
+               <normaloff>icons/user_dark.svg</normaloff>icons/user_dark.svg</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="cardsHorizontalLayout">
+         <property name="spacing">
+          <number>16</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="cardTotalAnggota">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>106</height>
+            </size>
+           </property>
+           <property name="class" stdset="0">
+            <string>statCard</string>
+           </property>
+           <layout class="QHBoxLayout" name="cardLayout1">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="cardText1">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblTitleTotal">
+                <property name="text">
+                 <string>Total Anggota</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statTitle</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblValTotal">
+                <property name="text">
+                 <string>8.211</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statValue</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblDescTotal">
+                <property name="text">
+                 <string>Mahasiswa terdaftar</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statDesc</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="badgeTotal">
+              <property name="minimumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="class" stdset="0">
+               <string>iconBadge</string>
+              </property>
+              <layout class="QHBoxLayout" name="badgeLayout1">
+               <property name="leftMargin">
+                <number>8</number>
+               </property>
+               <property name="topMargin">
+                <number>8</number>
+               </property>
+               <property name="rightMargin">
+                <number>8</number>
+               </property>
+               <property name="bottomMargin">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="iconTotal">
+                 <property name="pixmap">
+                  <pixmap>icons/users_blue.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cardAnggotaBaru">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>106</height>
+            </size>
+           </property>
+           <property name="class" stdset="0">
+            <string>statCard</string>
+           </property>
+           <layout class="QHBoxLayout" name="cardLayout2">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="cardText2">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblTitleBaru">
+                <property name="text">
+                 <string>Anggota Baru</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statTitle</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblValBaru">
+                <property name="text">
+                 <string>124</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statValue</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblDescBaru">
+                <property name="text">
+                 <string>Bulan ini</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statDesc</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="badgeBaru">
+              <property name="minimumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="class" stdset="0">
+               <string>iconBadge</string>
+              </property>
+              <layout class="QHBoxLayout" name="badgeLayout2">
+               <property name="leftMargin">
+                <number>8</number>
+               </property>
+               <property name="topMargin">
+                <number>8</number>
+               </property>
+               <property name="rightMargin">
+                <number>8</number>
+               </property>
+               <property name="bottomMargin">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="iconBaru">
+                 <property name="pixmap">
+                  <pixmap>icons/user_plus_blue.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cardMeminjam">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>106</height>
+            </size>
+           </property>
+           <property name="class" stdset="0">
+            <string>statCard</string>
+           </property>
+           <layout class="QHBoxLayout" name="cardLayout3">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="cardText3">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblTitleMeminjam">
+                <property name="text">
+                 <string>Sedang Meminjam</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statTitle</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblValMeminjam">
+                <property name="text">
+                 <string>487</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statValue</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblDescMeminjam">
+                <property name="text">
+                 <string>Anggota dengan pinjaman</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statDesc</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="badgeMeminjam">
+              <property name="minimumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="class" stdset="0">
+               <string>iconBadge</string>
+              </property>
+              <layout class="QHBoxLayout" name="badgeLayout3">
+               <property name="leftMargin">
+                <number>8</number>
+               </property>
+               <property name="topMargin">
+                <number>8</number>
+               </property>
+               <property name="rightMargin">
+                <number>8</number>
+               </property>
+               <property name="bottomMargin">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="iconMeminjam">
+                 <property name="pixmap">
+                  <pixmap>icons/borrow_blue.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="cardProdi">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>106</height>
+            </size>
+           </property>
+           <property name="class" stdset="0">
+            <string>statCard</string>
+           </property>
+           <layout class="QHBoxLayout" name="cardLayout4">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="cardText4">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblTitleProdi">
+                <property name="text">
+                 <string>Program Studi</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statTitle</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblValProdi">
+                <property name="text">
+                 <string>7</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statValue</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblDescProdi">
+                <property name="text">
+                 <string>Tercatat di sistem</string>
+                </property>
+                <property name="class" stdset="0">
+                 <string>statDesc</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="badgeProdi">
+              <property name="minimumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>40</width>
+                <height>40</height>
+               </size>
+              </property>
+              <property name="class" stdset="0">
+               <string>iconBadge</string>
+              </property>
+              <layout class="QHBoxLayout" name="badgeLayout4">
+               <property name="leftMargin">
+                <number>8</number>
+               </property>
+               <property name="topMargin">
+                <number>8</number>
+               </property>
+               <property name="rightMargin">
+                <number>8</number>
+               </property>
+               <property name="bottomMargin">
+                <number>8</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="iconProdi">
+                 <property name="pixmap">
+                  <pixmap>icons/prodi_blue.svg</pixmap>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QFrame" name="mainCard">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <layout class="QVBoxLayout" name="mainCardLayout">
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <property name="leftMargin">
+           <number>20</number>
+          </property>
+          <property name="topMargin">
+           <number>16</number>
+          </property>
+          <property name="rightMargin">
+           <number>20</number>
+          </property>
+          <property name="bottomMargin">
+           <number>16</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="toolbarLayout">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="cardTitle">
+              <property name="text">
+               <string>Daftar Anggota</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacerToolbar">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="inputCariAnggota">
+              <property name="minimumSize">
+               <size>
+                <width>280</width>
+                <height>34</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string>Cari nama / NIM...</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QComboBox" name="comboFilterProdi">
+              <property name="minimumSize">
+               <size>
+                <width>185</width>
+                <height>34</height>
+               </size>
+              </property>
+              <item>
+               <property name="text">
+                <string>Semua Prodi</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Teknik Informatika</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Sistem Informasi Bisnis</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Teknik Elektro</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Teknik Mesin</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Teknik Sipil</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Akuntansi</string>
+               </property>
+              </item>
+              <item>
+               <property name="text">
+                <string>Administrasi Niaga</string>
+               </property>
+              </item>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableAnggota">
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="alternatingRowColors">
+             <bool>true</bool>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+            <property name="showGrid">
+             <bool>true</bool>
+            </property>
+            <property name="rowCount">
+             <number>8</number>
+            </property>
+            <property name="columnCount">
+             <number>5</number>
+            </property>
+            <attribute name="horizontalHeaderStretchLastSection">
+             <bool>true</bool>
+            </attribute>
+            <attribute name="verticalHeaderVisible">
+             <bool>false</bool>
+            </attribute>
+            <attribute name="verticalHeaderDefaultSectionSize">
+             <number>36</number>
+            </attribute>
+            <row/>
+            <row/>
+            <row/>
+            <row/>
+            <row/>
+            <row/>
+            <row/>
+            <row/>
+            <column>
+             <property name="text">
+              <string>NIM</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Nama Lengkap</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Program Studi</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>No. HP</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>Email</string>
+             </property>
+            </column>
+            <item row="0" column="0">
+             <property name="text">
+              <string>2441720001</string>
+             </property>
+            </item>
+            <item row="0" column="1">
+             <property name="text">
+              <string>Rizky Pratama</string>
+             </property>
+            </item>
+            <item row="0" column="2">
+             <property name="text">
+              <string>Teknik Informatika</string>
+             </property>
+            </item>
+            <item row="0" column="3">
+             <property name="text">
+              <string>0812-3456-7890</string>
+             </property>
+            </item>
+            <item row="0" column="4">
+             <property name="text">
+              <string>rizky@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="1" column="0">
+             <property name="text">
+              <string>2441720002</string>
+             </property>
+            </item>
+            <item row="1" column="1">
+             <property name="text">
+              <string>Salsabila Putri</string>
+             </property>
+            </item>
+            <item row="1" column="2">
+             <property name="text">
+              <string>Sistem Informasi Bisnis</string>
+             </property>
+            </item>
+            <item row="1" column="3">
+             <property name="text">
+              <string>0857-1122-3344</string>
+             </property>
+            </item>
+            <item row="1" column="4">
+             <property name="text">
+              <string>salsabila@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="2" column="0">
+             <property name="text">
+              <string>2441720003</string>
+             </property>
+            </item>
+            <item row="2" column="1">
+             <property name="text">
+              <string>Hendra Kusuma</string>
+             </property>
+            </item>
+            <item row="2" column="2">
+             <property name="text">
+              <string>Teknik Elektro</string>
+             </property>
+            </item>
+            <item row="2" column="3">
+             <property name="text">
+              <string>0813-9988-7766</string>
+             </property>
+            </item>
+            <item row="2" column="4">
+             <property name="text">
+              <string>hendra@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="3" column="0">
+             <property name="text">
+              <string>2441720004</string>
+             </property>
+            </item>
+            <item row="3" column="1">
+             <property name="text">
+              <string>Andi Wijaya</string>
+             </property>
+            </item>
+            <item row="3" column="2">
+             <property name="text">
+              <string>Teknik Mesin</string>
+             </property>
+            </item>
+            <item row="3" column="3">
+             <property name="text">
+              <string>0821-5566-7788</string>
+             </property>
+            </item>
+            <item row="3" column="4">
+             <property name="text">
+              <string>andi@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="4" column="0">
+             <property name="text">
+              <string>2441720005</string>
+             </property>
+            </item>
+            <item row="4" column="1">
+             <property name="text">
+              <string>Nadia Rahma</string>
+             </property>
+            </item>
+            <item row="4" column="2">
+             <property name="text">
+              <string>Akuntansi</string>
+             </property>
+            </item>
+            <item row="4" column="3">
+             <property name="text">
+              <string>0878-4433-2211</string>
+             </property>
+            </item>
+            <item row="4" column="4">
+             <property name="text">
+              <string>nadia@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="5" column="0">
+             <property name="text">
+              <string>2441720006</string>
+             </property>
+            </item>
+            <item row="5" column="1">
+             <property name="text">
+              <string>Fajar Nugroho</string>
+             </property>
+            </item>
+            <item row="5" column="2">
+             <property name="text">
+              <string>Administrasi Niaga</string>
+             </property>
+            </item>
+            <item row="5" column="3">
+             <property name="text">
+              <string>0896-1234-5678</string>
+             </property>
+            </item>
+            <item row="5" column="4">
+             <property name="text">
+              <string>fajar@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="6" column="0">
+             <property name="text">
+              <string>2441720007</string>
+             </property>
+            </item>
+            <item row="6" column="1">
+             <property name="text">
+              <string>Siti Nurhaliza</string>
+             </property>
+            </item>
+            <item row="6" column="2">
+             <property name="text">
+              <string>Teknik Informatika</string>
+             </property>
+            </item>
+            <item row="6" column="3">
+             <property name="text">
+              <string>0838-2211-4455</string>
+             </property>
+            </item>
+            <item row="6" column="4">
+             <property name="text">
+              <string>siti@polinema.ac.id</string>
+             </property>
+            </item>
+            <item row="7" column="0">
+             <property name="text">
+              <string>2441720008</string>
+             </property>
+            </item>
+            <item row="7" column="1">
+             <property name="text">
+              <string>Dewi Anggraini</string>
+             </property>
+            </item>
+            <item row="7" column="2">
+             <property name="text">
+              <string>Teknik Sipil</string>
+             </property>
+            </item>
+            <item row="7" column="3">
+             <property name="text">
+              <string>0852-7788-9900</string>
+             </property>
+            </item>
+            <item row="7" column="4">
+             <property name="text">
+              <string>dewi@polinema.ac.id</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="footerPaginationLayout">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblInfoHalaman">
+              <property name="text">
+               <string>Menampilkan 1-8 dari 8.211 anggota</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacerFooter">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnPrev">
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>&lt; Sebelumnya</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>pageBtn</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btnNext">
+              <property name="cursor">
+               <cursorShape>PointingHandCursor</cursorShape>
+              </property>
+              <property name="text">
+               <string>Berikutnya &gt;</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>pageBtn</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

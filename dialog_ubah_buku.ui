@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DialogUbahBuku</class>
+ <widget class="QDialog" name="DialogUbahBuku">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>450</width>
+    <height>495</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Ubah Buku</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #FFFFFF;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+QLabel#dialogTitle {
+    color: #1E293B;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+QLabel#dialogSubtitle {
+    color: #64748B;
+    font-size: 12px;
+}
+
+QLabel.fieldLabel {
+    color: #334155;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QLineEdit, QComboBox, QSpinBox {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 10px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus {
+    border: 1.5px solid #18498B;
+}
+
+QLineEdit#inputKodeBuku {
+    background-color: #F1F5F9;
+    color: #64748B;
+}
+
+QPushButton#btnBatal {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnBatal:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+QPushButton#btnSimpanPerubahan {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnSimpanPerubahan:hover {
+    background-color: #133B70;
+}
+</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="leftMargin">
+    <number>24</number>
+   </property>
+   <property name="topMargin">
+    <number>22</number>
+   </property>
+   <property name="rightMargin">
+    <number>24</number>
+   </property>
+   <property name="bottomMargin">
+    <number>22</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="headerLayout">
+     <property name="spacing">
+      <number>2</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="dialogTitle">
+       <property name="text">
+        <string>Ubah Buku</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="dialogSubtitle">
+       <property name="text">
+        <string>Mengubah: Jaringan Komputer</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupKode">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblKode">
+       <property name="text">
+        <string>Kode Buku</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputKodeBuku">
+       <property name="text">
+        <string>BK-003</string>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupJudul">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblJudul">
+       <property name="text">
+        <string>Judul Buku</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputJudulBuku">
+       <property name="text">
+        <string>Jaringan Komputer</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupPengarang">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblPengarang">
+       <property name="text">
+        <string>Pengarang</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputPengarang">
+       <property name="text">
+        <string>Andrew Tanenbaum</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupPenerbit">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblPenerbit">
+       <property name="text">
+        <string>Penerbit</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="inputPenerbit">
+       <property name="text">
+        <string>Pearson</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="groupKategori">
+     <property name="spacing">
+      <number>4</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lblKategori">
+       <property name="text">
+        <string>Kategori</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>fieldLabel</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboKategori">
+       <item><property name="text"><string>Teknologi</string></property></item>
+       <item><property name="text"><string>Agama</string></property></item>
+       <item><property name="text"><string>Ekonomi</string></property></item>
+       <item><property name="text"><string>Novel</string></property></item>
+       <item><property name="text"><string>Sains</string></property></item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="rowTahunStok">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <layout class="QVBoxLayout" name="groupTahun">
+       <property name="spacing">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblTahun">
+         <property name="text">
+          <string>Tahun Terbit</string>
+         </property>
+         <property name="class" stdset="0">
+          <string>fieldLabel</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinTahunTerbit">
+         <property name="minimum">
+          <number>1900</number>
+         </property>
+         <property name="maximum">
+          <number>2100</number>
+         </property>
+         <property name="value">
+          <number>2018</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="groupStok">
+       <property name="spacing">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="lblStok">
+         <property name="text">
+          <string>Stok</string>
+         </property>
+         <property name="class" stdset="0">
+          <string>fieldLabel</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QSpinBox" name="spinStok">
+         <property name="minimum">
+          <number>0</number>
+         </property>
+         <property name="maximum">
+          <number>9999</number>
+         </property>
+         <property name="value">
+          <number>2</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>10</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonRowLayout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btnBatal">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>Batal</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSimpanPerubahan">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string> Simpan Perubahan</string>
+       </property>
+       <property name="icon">
+        <iconset>
+         <normaloff>icons/save.svg</normaloff>icons/save.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>15</width>
+         <height>15</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
