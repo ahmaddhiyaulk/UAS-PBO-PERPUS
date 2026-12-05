@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DashboardAnggotaWindow</class>
+ <widget class="QMainWindow" name="DashboardAnggotaWindow"><property name="geometry"><rect><x>0</x><y>0</y><width>1280</width><height>760</height></rect></property><property name="windowTitle"><string>Sistem Informasi Perpustakaan Polinema - Dashboard Anggota</string></property><property name="styleSheet"><string notr="true">QMainWindow {
+    background-color: #F4F6F9;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Sidebar */
+QFrame#sidebarFrame {
+    background-color: #18498B;
+    border: none;
+}
+
+QFrame#logoBox {
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+QLabel#brandTitle {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+QLabel#brandSub {
+    color: #BFDBFE;
+    font-size: 11px;
+}
+
+QLabel#menuSectionLabel {
+    color: #93C5FD;
+    font-size: 11px;
+    font-weight: bold;
+    padding-left: 12px;
+}
+
+QPushButton.navBtn {
+    background-color: transparent;
+    color: #E2E8F0;
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 13px;
+}
+
+QPushButton.navBtn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+QPushButton#btnDashboard {
+    background-color: #2B5FA3;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-left: 3px solid #FFFFFF;
+    border-radius: 0px 4px 4px 0px;
+}
+
+QPushButton#btnKeluar {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+QPushButton#btnKeluar:hover {
+    background-color: #12386C;
+    border-color: #FFFFFF;
+}
+
+/* Header */
+QLabel#pageTitle {
+    color: #1E293B;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QLabel#pageSubtitle {
+    color: #64748B;
+    font-size: 13px;
+}
+
+QPushButton#btnProfile {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#btnProfile:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+/* Cards */
+QFrame.card, QFrame#mainCard, QFrame#tableCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-radius: 6px;
+}
+
+QFrame.statCard {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-radius: 6px;
+}
+
+QLabel.statTitle {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel.statValue {
+    color: #0F172A;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel.statDesc {
+    color: #64748B;
+    font-size: 11px;
+}
+
+QFrame.iconBadge {
+    background-color: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 6px;
+}
+
+QLabel#cardTitle, QLabel#tableTitle {
+    color: #1E293B;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLabel.fieldLabel {
+    color: #334155;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QLabel#lblInfo, QLabel#lblInfoHalaman, QLabel.hintLabel {
+    color: #64748B;
+    font-size: 12px;
+}
+
+QLabel#lblKuota {
+    color: #18498B;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QFrame#infoBox {
+    background-color: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 6px;
+}
+
+QLabel#lblInfoBox {
+    color: #18498B;
+    font-size: 12px;
+}
+
+/* Inputs */
+QLineEdit, QComboBox, QSpinBox, QDateEdit, QPlainTextEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDateEdit:focus, QPlainTextEdit:focus {
+    border: 1.5px solid #18498B;
+}
+
+QLineEdit:read-only, QDateEdit:read-only, QSpinBox:read-only {
+    background-color: #F1F5F9;
+    color: #64748B;
+}
+
+/* Buttons */
+QPushButton#btnPrimary {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnPrimary:hover {
+    background-color: #133B70;
+}
+
+QPushButton#btnRefresh {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#btnRefresh:hover {
+    background-color: #133B70;
+}
+
+QPushButton#btnOutline {
+    background-color: #FFFFFF;
+    color: #18498B;
+    border: 1px solid #18498B;
+    border-radius: 4px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnOutline:hover {
+    background-color: #EFF6FF;
+}
+
+QPushButton#btnDanger {
+    background-color: #FFFFFF;
+    color: #B91C1C;
+    border: 1px solid #DC2626;
+    border-radius: 4px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnDanger:hover {
+    background-color: #FEF2F2;
+}
+
+QPushButton#btnNeutral {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnNeutral:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+QPushButton.pageBtn {
+    background-color: #F8FAFC;
+    color: #64748B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 12px;
+}
+
+QPushButton.pageBtn:hover {
+    background-color: #E2E8F0;
+    color: #1E293B;
+}
+
+/* Tables */
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    gridline-color: #E2E8F0;
+    color: #334155;
+    font-size: 13px;
+    selection-background-color: #DCE6F7;
+    selection-color: #0F172A;
+}
+
+QHeaderView::section {
+    background-color: #18498B;
+    color: #FFFFFF;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 9px 10px;
+    border: none;
+    border-right: 1px solid #2B5FA3;
+}
+
+QHeaderView::section { background-color: #F1F5F9; color: #334155; border: none; border-bottom: 1px solid #CBD5E1; border-right: 1px solid #E2E8F0; }
+</string></property><widget class="QWidget" name="centralwidget"><layout class="QHBoxLayout" name="mainHorizontalLayout"><property name="spacing"><number>0</number></property><property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property><item><widget class="QFrame" name="sidebarFrame"><property name="minimumSize"><size><width>245</width><height>0</height></size></property><property name="maximumSize"><size><width>245</width><height>16777215</height></size></property><property name="frameShape"><enum>QFrame::StyledPanel</enum></property><layout class="QVBoxLayout" name="sidebarLayout"><property name="spacing"><number>6</number></property><property name="leftMargin"><number>14</number></property><property name="topMargin"><number>20</number></property><property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>20</number></property><item><layout class="QHBoxLayout" name="brandHeaderLayout"><property name="spacing"><number>10</number></property><item><widget class="QFrame" name="logoBox"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="maximumSize"><size><width>40</width><height>40</height></size></property><layout class="QHBoxLayout" name="logoBoxLayout"><property name="leftMargin"><number>6</number></property><property name="topMargin"><number>6</number></property><property name="rightMargin"><number>6</number></property><property name="bottomMargin"><number>6</number></property><item><widget class="QLabel" name="logoIconLabel"><property name="text"><string></string></property><property name="pixmap"><pixmap>icons/Logo Polinema.png</pixmap></property><property name="scaledContents"><bool>true</bool></property><property name="alignment"><set>Qt::AlignCenter</set></property><property name="margin"><number>-10</number></property></widget></item></layout></widget></item><item><layout class="QVBoxLayout" name="brandTextLayout"><property name="spacing"><number>2</number></property><item><widget class="QLabel" name="brandTitle"><property name="text"><string>PERPUSTAKAAN</string></property></widget></item><item><widget class="QLabel" name="brandSub"><property name="text"><string>POLINEMA - ANGGOTA</string></property></widget></item></layout></item></layout></item><item><spacer name="verticalSpacerTop"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeType"><enum>QSizePolicy::Fixed</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>18</height></size></property></spacer></item><item><widget class="QLabel" name="menuSectionLabel"><property name="text"><string>MENU ANGGOTA</string></property></widget></item><item><widget class="QPushButton" name="btnDashboard"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>  Dashboard</string></property><property name="icon"><iconset><normaloff>icons/dashboard.svg</normaloff>icons/dashboard.svg</iconset></property><property name="iconSize"><size><width>18</width><height>18</height></size></property><property name="class" stdset="0"><string>navBtn</string></property></widget></item><item><widget class="QPushButton" name="btnKatalog"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>  Katalog Buku</string></property><property name="icon"><iconset><normaloff>icons/book.svg</normaloff>icons/book.svg</iconset></property><property name="iconSize"><size><width>18</width><height>18</height></size></property><property name="class" stdset="0"><string>navBtn</string></property></widget></item><item><widget class="QPushButton" name="btnAjukan"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>  Ajukan Peminjaman</string></property><property name="icon"><iconset><normaloff>icons/borrow_nav.svg</normaloff>icons/borrow_nav.svg</iconset></property><property name="iconSize"><size><width>18</width><height>18</height></size></property><property name="class" stdset="0"><string>navBtn</string></property></widget></item><item><widget class="QPushButton" name="btnRiwayat"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>  Riwayat Peminjaman</string></property><property name="icon"><iconset><normaloff>icons/history.svg</normaloff>icons/history.svg</iconset></property><property name="iconSize"><size><width>18</width><height>18</height></size></property><property name="class" stdset="0"><string>navBtn</string></property></widget></item><item><widget class="QPushButton" name="btnDenda"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string>  Informasi Denda</string></property><property name="icon"><iconset><normaloff>icons/wallet_nav.svg</normaloff>icons/wallet_nav.svg</iconset></property><property name="iconSize"><size><width>18</width><height>18</height></size></property><property name="class" stdset="0"><string>navBtn</string></property></widget></item><item><spacer name="verticalSpacerSidebar"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item><item><widget class="QPushButton" name="btnKeluar"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string> Keluar</string></property><property name="icon"><iconset><normaloff>icons/logout.svg</normaloff>icons/logout.svg</iconset></property><property name="iconSize"><size><width>16</width><height>16</height></size></property></widget></item></layout></widget></item><item><widget class="QWidget" name="contentAreaWidget" native="true"><layout class="QVBoxLayout" name="contentVerticalLayout"><property name="spacing"><number>20</number></property><property name="leftMargin"><number>28</number></property><property name="topMargin"><number>24</number></property><property name="rightMargin"><number>28</number></property><property name="bottomMargin"><number>24</number></property><item><layout class="QHBoxLayout" name="headerRowLayout"><property name="spacing"><number>10</number></property><item><layout class="QVBoxLayout" name="headerTitleGroup"><property name="spacing"><number>3</number></property><item><widget class="QLabel" name="pageTitle"><property name="text"><string>Dashboard Anggota</string></property></widget></item><item><widget class="QLabel" name="pageSubtitle"><property name="text"><string>Ringkasan aktivitas peminjaman dan denda Anda</string></property></widget></item></layout></item><item><spacer name="horizontalSpacerHeader"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btnProfile"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string> Anggota</string></property><property name="icon"><iconset><normaloff>icons/user_dark.svg</normaloff>icons/user_dark.svg</iconset></property><property name="iconSize"><size><width>16</width><height>16</height></size></property></widget></item></layout></item><item><layout class="QHBoxLayout" name="cardsHorizontalLayout"><property name="spacing"><number>16</number></property><item><widget class="QFrame" name="cardDipinjam"><property name="minimumSize"><size><width>0</width><height>112</height></size></property><property name="class" stdset="0"><string>statCard</string></property><layout class="QHBoxLayout" name="cardLayoutDipinjam"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><item><layout class="QVBoxLayout" name="cardTextDipinjam"><property name="spacing"><number>4</number></property><item><widget class="QLabel" name="lblTitleDipinjam"><property name="text"><string>Sedang Dipinjam</string></property><property name="class" stdset="0"><string>statTitle</string></property></widget></item><item><widget class="QLabel" name="lblValDipinjam"><property name="text"><string>2</string></property><property name="class" stdset="0"><string>statValue</string></property></widget></item><item><widget class="QLabel" name="lblDescDipinjam"><property name="text"><string>Buku belum dikembalikan</string></property><property name="class" stdset="0"><string>statDesc</string></property></widget></item></layout></item><item alignment="Qt::AlignTop"><widget class="QFrame" name="badgeDipinjam"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="maximumSize"><size><width>40</width><height>40</height></size></property><property name="class" stdset="0"><string>iconBadge</string></property><layout class="QHBoxLayout" name="badgeLayoutDipinjam"><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property><item><widget class="QLabel" name="iconDipinjam"><property name="pixmap"><pixmap>icons/borrow_blue.svg</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget></item></layout></widget></item></layout></widget></item><item><widget class="QFrame" name="cardMenunggu"><property name="minimumSize"><size><width>0</width><height>112</height></size></property><property name="class" stdset="0"><string>statCard</string></property><layout class="QHBoxLayout" name="cardLayoutMenunggu"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><item><layout class="QVBoxLayout" name="cardTextMenunggu"><property name="spacing"><number>4</number></property><item><widget class="QLabel" name="lblTitleMenunggu"><property name="text"><string>Menunggu Persetujuan</string></property><property name="class" stdset="0"><string>statTitle</string></property></widget></item><item><widget class="QLabel" name="lblValMenunggu"><property name="text"><string>1</string></property><property name="class" stdset="0"><string>statValue</string></property></widget></item><item><widget class="QLabel" name="lblDescMenunggu"><property name="text"><string>Pengajuan diproses admin</string></property><property name="class" stdset="0"><string>statDesc</string></property></widget></item></layout></item><item alignment="Qt::AlignTop"><widget class="QFrame" name="badgeMenunggu"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="maximumSize"><size><width>40</width><height>40</height></size></property><property name="class" stdset="0"><string>iconBadge</string></property><layout class="QHBoxLayout" name="badgeLayoutMenunggu"><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property><item><widget class="QLabel" name="iconMenunggu"><property name="pixmap"><pixmap>icons/clock_blue.svg</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget></item></layout></widget></item></layout></widget></item><item><widget class="QFrame" name="cardKuota"><property name="minimumSize"><size><width>0</width><height>112</height></size></property><property name="class" stdset="0"><string>statCard</string></property><layout class="QHBoxLayout" name="cardLayoutKuota"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><item><layout class="QVBoxLayout" name="cardTextKuota"><property name="spacing"><number>4</number></property><item><widget class="QLabel" name="lblTitleKuota"><property name="text"><string>Sisa Kuota Pinjam</string></property><property name="class" stdset="0"><string>statTitle</string></property></widget></item><item><widget class="QLabel" name="lblValKuota"><property name="text"><string>1 / 3</string></property><property name="class" stdset="0"><string>statValue</string></property></widget></item><item><widget class="QLabel" name="lblDescKuota"><property name="text"><string>Maksimal 3 buku aktif</string></property><property name="class" stdset="0"><string>statDesc</string></property></widget></item></layout></item><item alignment="Qt::AlignTop"><widget class="QFrame" name="badgeKuota"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="maximumSize"><size><width>40</width><height>40</height></size></property><property name="class" stdset="0"><string>iconBadge</string></property><layout class="QHBoxLayout" name="badgeLayoutKuota"><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property><item><widget class="QLabel" name="iconKuota"><property name="pixmap"><pixmap>icons/book_blue.svg</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget></item></layout></widget></item></layout></widget></item><item><widget class="QFrame" name="cardDenda"><property name="minimumSize"><size><width>0</width><height>112</height></size></property><property name="class" stdset="0"><string>statCard</string></property><layout class="QHBoxLayout" name="cardLayoutDenda"><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><item><layout class="QVBoxLayout" name="cardTextDenda"><property name="spacing"><number>4</number></property><item><widget class="QLabel" name="lblTitleDenda"><property name="text"><string>Denda Belum Dibayar</string></property><property name="class" stdset="0"><string>statTitle</string></property></widget></item><item><widget class="QLabel" name="lblValDenda"><property name="text"><string>Rp 5.000</string></property><property name="class" stdset="0"><string>statValue</string></property></widget></item><item><widget class="QLabel" name="lblDescDenda"><property name="text"><string>Segera lunasi di petugas</string></property><property name="class" stdset="0"><string>statDesc</string></property></widget></item></layout></item><item alignment="Qt::AlignTop"><widget class="QFrame" name="badgeDenda"><property name="minimumSize"><size><width>40</width><height>40</height></size></property><property name="maximumSize"><size><width>40</width><height>40</height></size></property><property name="class" stdset="0"><string>iconBadge</string></property><layout class="QHBoxLayout" name="badgeLayoutDenda"><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property><item><widget class="QLabel" name="iconDenda"><property name="pixmap"><pixmap>icons/wallet_blue.svg</pixmap></property><property name="scaledContents"><bool>true</bool></property></widget></item></layout></widget></item></layout></widget></item></layout></item><item><widget class="QFrame" name="infoBox"><layout class="QHBoxLayout" name="infoBoxLayout"><property name="leftMargin"><number>14</number></property><property name="topMargin"><number>10</number></property><property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>10</number></property><item><widget class="QLabel" name="lblInfoBox"><property name="text"><string>Pengingat: buku "Basis Data Lanjut" jatuh tempo hari ini (05 Des 2026). Kembalikan ke petugas untuk menghindari denda.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item></layout></widget></item><item><widget class="QFrame" name="tableCard"><layout class="QVBoxLayout" name="tableCardLayout"><property name="spacing"><number>12</number></property><property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>16</number></property><item><layout class="QHBoxLayout" name="tableHeaderLayout"><item><widget class="QLabel" name="tableTitle"><property name="text"><string>Aktivitas Peminjaman Terbaru</string></property></widget></item><item><spacer name="sph"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btnRefresh"><property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property><property name="text"><string> Muat Ulang</string></property><property name="icon"><iconset><normaloff>icons/refresh.svg</normaloff>icons/refresh.svg</iconset></property><property name="iconSize"><size><width>16</width><height>16</height></size></property></widget></item></layout></item><item><widget class="QTableWidget" name="tablePeminjaman"><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="alternatingRowColors"><bool>true</bool></property><property name="showGrid"><bool>true</bool></property><property name="rowCount"><number>5</number></property><property name="columnCount"><number>5</number></property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>120</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><attribute name="verticalHeaderDefaultSectionSize"><number>38</number></attribute><row/><row/><row/><row/><row/><column><property name="text"><string>Kode</string></property></column><column><property name="text"><string>Judul Buku</string></property></column><column><property name="text"><string>Tgl Pinjam</string></property></column><column><property name="text"><string>Jatuh Tempo</string></property></column><column><property name="text"><string>Status</string></property></column><item row="0" column="0"><property name="text"><string>TRX-0012</string></property></item><item row="0" column="1"><property name="text"><string>Pemrograman Python Dasar</string></property></item><item row="0" column="2"><property name="text"><string>01 Des 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="0" column="3"><property name="text"><string>08 Des 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="0" column="4"><property name="text"><string>Dipinjam</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property><property name="foreground"><brush brushstyle="SolidPattern"><color alpha="255"><red>24</red><green>73</green><blue>139</blue></color></brush></property><property name="font"><font><weight>75</weight><bold>true</bold></font></property></item><item row="1" column="0"><property name="text"><string>TRX-0011</string></property></item><item row="1" column="1"><property name="text"><string>Basis Data Lanjut</string></property></item><item row="1" column="2"><property name="text"><string>28 Nov 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="1" column="3"><property name="text"><string>05 Des 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="1" column="4"><property name="text"><string>Dipinjam</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property><property name="foreground"><brush brushstyle="SolidPattern"><color alpha="255"><red>24</red><green>73</green><blue>139</blue></color></brush></property><property name="font"><font><weight>75</weight><bold>true</bold></font></property></item><item row="2" column="0"><property name="text"><string>TRX-0013</string></property></item><item row="2" column="1"><property name="text"><string>Jaringan Komputer</string></property></item><item row="2" column="2"><property name="text"><string>04 Des 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="2" column="3"><property name="text"><string>-</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="2" column="4"><property name="text"><string>Menunggu</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property><property name="foreground"><brush brushstyle="SolidPattern"><color alpha="255"><red>180</red><green>83</green><blue>9</blue></color></brush></property><property name="font"><font><weight>75</weight><bold>true</bold></font></property></item><item row="3" column="0"><property name="text"><string>TRX-0009</string></property></item><item row="3" column="1"><property name="text"><string>Laskar Pelangi</string></property></item><item row="3" column="2"><property name="text"><string>10 Nov 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="3" column="3"><property name="text"><string>17 Nov 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="3" column="4"><property name="text"><string>Dikembalikan</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property><property name="foreground"><brush brushstyle="SolidPattern"><color alpha="255"><red>21</red><green>128</green><blue>61</blue></color></brush></property><property name="font"><font><weight>75</weight><bold>true</bold></font></property></item><item row="4" column="0"><property name="text"><string>TRX-0007</string></property></item><item row="4" column="1"><property name="text"><string>Fisika Dasar</string></property></item><item row="4" column="2"><property name="text"><string>02 Nov 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="4" column="3"><property name="text"><string>09 Nov 2026</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property></item><item row="4" column="4"><property name="text"><string>Terlambat</string></property><property name="textAlignment"><set>Qt::AlignCenter</set></property><property name="foreground"><brush brushstyle="SolidPattern"><color alpha="255"><red>185</red><green>28</green><blue>28</blue></color></brush></property><property name="font"><font><weight>75</weight><bold>true</bold></font></property></item></widget></item></layout></widget></item></layout></widget></item></layout></widget></widget>
+ <resources/>
+ <connections/>
+</ui>
