@@ -162,7 +162,7 @@ QLabel#lblValTotalKategori {
 }
 
 QLabel#lblDescTotalKategori {
-    
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
@@ -174,7 +174,7 @@ QLabel#lblValKategoriTerbanyak {
 }
 
 QLabel#lblDescKategoriTerbanyak {
-    
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
@@ -186,7 +186,7 @@ QLabel#lblValTotalBuku {
 }
 
 QLabel#lblDescTotalBuku {
-    
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
