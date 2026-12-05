@@ -1,0 +1,1652 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DendaDanLaporanWindow</class>
+ <widget class="QMainWindow" name="DendaDanLaporanWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Denda dan Laporan - Perpustakaan Polinema</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: #F4F6F9;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Sidebar */
+QFrame#sidebarFrame {
+    background-color: #18498B;
+    border: none;
+}
+
+QFrame#logoBox {
+    background-color: #FFFFFF;
+    border-radius: 6px;
+}
+
+QLabel#brandTitle {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+QLabel#brandSub {
+    color: #BFDBFE;
+    font-size: 11px;
+}
+
+QLabel#menuSectionLabel {
+    color: #93C5FD;
+    font-size: 11px;
+    font-weight: bold;
+    padding-left: 12px;
+}
+
+QPushButton.navBtn {
+    background-color: transparent;
+    color: #E2E8F0;
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 13px;
+}
+
+QPushButton.navBtn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+}
+
+QPushButton#btnDendaLaporan {
+    background-color: #2B5FA3;
+    color: #FFFFFF;
+    font-weight: bold;
+    border-left: 3px solid #FFFFFF;
+    border-radius: 0px 4px 4px 0px;
+}
+
+QPushButton#btnKeluar {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 13px;
+}
+
+QPushButton#btnKeluar:hover {
+    background-color: #12386C;
+    border-color: #FFFFFF;
+}
+
+/* Header */
+QLabel#pageTitle {
+    color: #0F172A;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+QLabel#pageSubtitle {
+    color: #64748B;
+    font-size: 13px;
+}
+
+QPushButton#btnProfile {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#btnProfile:hover {
+    background-color: #F8FAFC;
+    border-color: #94A3B8;
+}
+
+/* Top Stat QFrames */
+QFrame#frameStatBelumBayar {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-top: 3px solid #EF4444;
+    border-radius: 6px;
+}
+
+QFrame#frameStatLunas {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-top: 3px solid #10B981;
+    border-radius: 6px;
+}
+
+QFrame#frameStatTotalDenda {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-top: 3px solid #18498B;
+    border-radius: 6px;
+}
+
+QFrame#frameStatKasusDenda {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-top: 3px solid #F59E0B;
+    border-radius: 6px;
+}
+
+QLabel.statTitle {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel.statValue {
+    color: #0F172A;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QLabel#lblDescBelumBayar {
+    color: #DC2626;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#lblDescLunas {
+    color: #10B981;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#lblDescTotalDenda {
+    color: #18498B;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QLabel#lblDescKasusDenda {
+    color: #D97706;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Main Content QFrame */
+QFrame#frameDendaLaporan {
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+    border-radius: 6px;
+}
+
+/* Tab Widget */
+QTabWidget#tabDendaLaporan::pane {
+    border: none;
+    border-top: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    margin-right: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+QTabBar::tab:hover {
+    color: #18498B;
+}
+
+QTabBar::tab:selected {
+    color: #18498B;
+    font-weight: bold;
+    border-bottom: 2.5px solid #18498B;
+}
+
+/* Filter Labels &amp; Inputs */
+QLabel.filterLabel {
+    color: #334155;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QLineEdit.searchInput, QComboBox.filterCombo, QDateEdit.dateFilter {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #1E293B;
+}
+
+QLineEdit.searchInput:focus, QComboBox.filterCombo:focus, QDateEdit.dateFilter:focus {
+    border: 1.5px solid #18498B;
+}
+
+/* Tables (Clean Neutral Header) */
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    gridline-color: #E2E8F0;
+    color: #334155;
+    font-size: 13px;
+    selection-background-color: #DCE6F7;
+    selection-color: #0F172A;
+}
+
+QHeaderView::section {
+    background-color: #F1F5F9;
+    color: #1E293B;
+    font-weight: bold;
+    font-size: 12px;
+    padding: 10px 10px;
+    border: none;
+    border-bottom: 1px solid #CBD5E1;
+    border-right: 1px solid #E2E8F0;
+}
+
+/* Action Buttons */
+QPushButton#btnCatatPembayaran {
+    background-color: #10B981;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnCatatPembayaran:hover {
+    background-color: #059669;
+}
+
+QPushButton#btnTampilkanLaporan {
+    background-color: #18498B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#btnTampilkanLaporan:hover {
+    background-color: #133B70;
+}
+
+QPushButton#btnExportCsv {
+    background-color: #FFFFFF;
+    color: #18498B;
+    border: 1px solid #18498B;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btnExportCsv:hover {
+    background-color: #EFF6FF;
+}
+
+QLabel.infoHalaman {
+    color: #64748B;
+    font-size: 12px;
+}
+
+QLabel#lblRingkasanLaporan {
+    color: #0F172A;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QPushButton.pageBtn {
+    background-color: #F8FAFC;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton.pageBtn:hover {
+    background-color: #E2E8F0;
+    color: #0F172A;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="mainHorizontalLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>245</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>245</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::StyledPanel</enum>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>20</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="brandHeaderLayout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="logoBox">
+           <property name="minimumSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>40</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <layout class="QHBoxLayout" name="logoBoxLayout">
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="logoIconLabel">
+              <property name="pixmap">
+               <pixmap>icons/logo_book.svg</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="brandTextLayout">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="brandTitle">
+             <property name="text">
+              <string>PERPUSTAKAAN</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="brandSub">
+             <property name="text">
+              <string>POLINEMA - ADMIN</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="verticalSpacerTop">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>18</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QLabel" name="menuSectionLabel">
+         <property name="text">
+          <string>MENU UTAMA</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDashboard">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Dashboard Admin</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/dashboard.svg</normaloff>icons/dashboard.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaBuku">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Data Buku</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/book.svg</normaloff>icons/book.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaKategori">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Kategori</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/category.svg</normaloff>icons/category.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKelolaAnggota">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Kelola Data Anggota</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/users.svg</normaloff>icons/users.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnTransaksi">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Transaksi Pinjam &amp; Kembali</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/swap.svg</normaloff>icons/swap.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDendaLaporan">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>  Denda dan Laporan</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/report_active.svg</normaloff>icons/report_active.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="class" stdset="0">
+          <string>navBtn</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacerSidebar">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnKeluar">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string> Keluar</string>
+         </property>
+         <property name="icon">
+          <iconset>
+           <normaloff>icons/logout.svg</normaloff>icons/logout.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+          </size>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QWidget" name="contentAreaWidget" native="true">
+      <layout class="QVBoxLayout" name="contentVerticalLayout">
+       <property name="spacing">
+        <number>18</number>
+       </property>
+       <property name="leftMargin">
+        <number>28</number>
+       </property>
+       <property name="topMargin">
+        <number>22</number>
+       </property>
+       <property name="rightMargin">
+        <number>28</number>
+       </property>
+       <property name="bottomMargin">
+        <number>22</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="headerRowLayout">
+         <item>
+          <layout class="QVBoxLayout" name="headerTitleGroup">
+           <property name="spacing">
+            <number>2</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="pageTitle">
+             <property name="text">
+              <string>Denda dan Laporan</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="pageSubtitle">
+             <property name="text">
+              <string>Pencatatan pembayaran denda keterlambatan dan rekapitulasi laporan perpustakaan</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="horizontalSpacerHeader">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnProfile">
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="text">
+            <string> Admin Petugas</string>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>icons/user_dark.svg</normaloff>icons/user_dark.svg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>16</width>
+             <height>16</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="statFramesLayout">
+         <property name="spacing">
+          <number>16</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="frameStatBelumBayar">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>102</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <layout class="QVBoxLayout" name="statLayout1">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblTitleBelumBayar">
+              <property name="text">
+               <string>Denda Belum Dibayar</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblValBelumBayar">
+              <property name="text">
+               <string>Rp 12.000</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statValue</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDescBelumBayar">
+              <property name="text">
+               <string>3 tagihan aktif</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="frameStatLunas">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>102</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <layout class="QVBoxLayout" name="statLayout2">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblTitleLunas">
+              <property name="text">
+               <string>Denda Terbayar</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblValLunas">
+              <property name="text">
+               <string>Rp 45.000</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statValue</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDescLunas">
+              <property name="text">
+               <string>Sudah lunas dicatat</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="frameStatTotalDenda">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>102</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <layout class="QVBoxLayout" name="statLayout3">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblTitleTotalDenda">
+              <property name="text">
+               <string>Total Denda Tercatat</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblValTotalDenda">
+              <property name="text">
+               <string>Rp 57.000</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statValue</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDescTotalDenda">
+              <property name="text">
+               <string>Periode berjalan</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="frameStatKasusDenda">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>102</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::StyledPanel</enum>
+           </property>
+           <layout class="QVBoxLayout" name="statLayout4">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lblTitleKasusDenda">
+              <property name="text">
+               <string>Total Transaksi Denda</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statTitle</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblValKasusDenda">
+              <property name="text">
+               <string>11</string>
+              </property>
+              <property name="class" stdset="0">
+               <string>statValue</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lblDescKasusDenda">
+              <property name="text">
+               <string>8 lunas • 3 belum bayar</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QFrame" name="frameDendaLaporan">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::StyledPanel</enum>
+         </property>
+         <layout class="QVBoxLayout" name="frameDendaLaporanLayout">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>18</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>18</number>
+          </property>
+          <property name="bottomMargin">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QTabWidget" name="tabDendaLaporan">
+            <property name="currentIndex">
+             <number>0</number>
+            </property>
+            <widget class="QWidget" name="tabDenda">
+             <attribute name="title">
+              <string>Manajemen Denda</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="tabDendaLayout">
+              <property name="spacing">
+               <number>14</number>
+              </property>
+              <property name="leftMargin">
+               <number>2</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>2</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="filterDendaLayout">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QLineEdit" name="inputCariDenda">
+                  <property name="minimumSize">
+                   <size>
+                    <width>300</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="placeholderText">
+                   <string>Cari kode denda / transaksi / NIM / nama anggota...</string>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>searchInput</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="spacerDendaFilter">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="comboFilterStatusDenda">
+                  <property name="minimumSize">
+                   <size>
+                    <width>185</width>
+                    <height>34</height>
+                   </size>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>filterCombo</string>
+                  </property>
+                  <item>
+                   <property name="text">
+                    <string>Semua Status Bayar</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Belum Dibayar</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>Lunas</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QTableWidget" name="tableDenda">
+                <property name="editTriggers">
+                 <set>QAbstractItemView::NoEditTriggers</set>
+                </property>
+                <property name="alternatingRowColors">
+                 <bool>true</bool>
+                </property>
+                <property name="selectionMode">
+                 <enum>QAbstractItemView::SingleSelection</enum>
+                </property>
+                <property name="selectionBehavior">
+                 <enum>QAbstractItemView::SelectRows</enum>
+                </property>
+                <property name="showGrid">
+                 <bool>false</bool>
+                </property>
+                <property name="rowCount">
+                 <number>4</number>
+                </property>
+                <property name="columnCount">
+                 <number>7</number>
+                </property>
+                <attribute name="horizontalHeaderStretchLastSection">
+                 <bool>true</bool>
+                </attribute>
+                <attribute name="verticalHeaderVisible">
+                 <bool>false</bool>
+                </attribute>
+                <attribute name="verticalHeaderDefaultSectionSize">
+                 <number>38</number>
+                </attribute>
+                <row/>
+                <row/>
+                <row/>
+                <row/>
+                <column>
+                 <property name="text">
+                  <string>Kode Denda</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Kode Transaksi</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Anggota (NIM)</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Keterlambatan</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Nominal Denda</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Tgl Bayar</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Status Bayar</string>
+                 </property>
+                </column>
+
+                <item row="0" column="0"><property name="text"><string>DND-2026-019</string></property></item>
+                <item row="0" column="1"><property name="text"><string>TRX-2026-081</string></property></item>
+                <item row="0" column="2"><property name="text"><string>Rizky Pratama (2341720019)</string></property></item>
+                <item row="0" column="3"><property name="text"><string>3 Hari</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="0" column="4"><property name="text"><string>Rp 3.000</string></property><property name="textAlignment"><set>AlignRight|AlignVCenter</set></property></item>
+                <item row="0" column="5"><property name="text"><string>-</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="0" column="6"><property name="text"><string>Belum Dibayar</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="1" column="0"><property name="text"><string>DND-2026-020</string></property></item>
+                <item row="1" column="1"><property name="text"><string>TRX-2026-082</string></property></item>
+                <item row="1" column="2"><property name="text"><string>Siti Nurhaliza (2441720061)</string></property></item>
+                <item row="1" column="3"><property name="text"><string>1 Hari</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="1" column="4"><property name="text"><string>Rp 1.000</string></property><property name="textAlignment"><set>AlignRight|AlignVCenter</set></property></item>
+                <item row="1" column="5"><property name="text"><string>-</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="1" column="6"><property name="text"><string>Belum Dibayar</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="2" column="0"><property name="text"><string>DND-2026-018</string></property></item>
+                <item row="2" column="1"><property name="text"><string>TRX-2026-076</string></property></item>
+                <item row="2" column="2"><property name="text"><string>Badrul Najib (2441720155)</string></property></item>
+                <item row="2" column="3"><property name="text"><string>8 Hari</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="2" column="4"><property name="text"><string>Rp 8.000</string></property><property name="textAlignment"><set>AlignRight|AlignVCenter</set></property></item>
+                <item row="2" column="5"><property name="text"><string>-</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="2" column="6"><property name="text"><string>Belum Dibayar</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="3" column="0"><property name="text"><string>DND-2026-017</string></property></item>
+                <item row="3" column="1"><property name="text"><string>TRX-2026-071</string></property></item>
+                <item row="3" column="2"><property name="text"><string>Eshan Jasuke (2441720188)</string></property></item>
+                <item row="3" column="3"><property name="text"><string>5 Hari</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="3" column="4"><property name="text"><string>Rp 5.000</string></property><property name="textAlignment"><set>AlignRight|AlignVCenter</set></property></item>
+                <item row="3" column="5"><property name="text"><string>03 Des 2026</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="3" column="6"><property name="text"><string>Lunas</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="footerDendaLayout">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QPushButton" name="btnCatatPembayaran">
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="text">
+                   <string> Catat Pembayaran Denda</string>
+                  </property>
+                  <property name="icon">
+                   <iconset>
+                    <normaloff>icons/payment.svg</normaloff>icons/payment.svg</iconset>
+                  </property>
+                  <property name="iconSize">
+                   <size>
+                    <width>16</width>
+                    <height>16</height>
+                   </size>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="spacerFooterDenda">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblInfoDenda">
+                  <property name="text">
+                   <string>Menampilkan 4 dari 11 data denda</string>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>infoHalaman</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnPrevDenda">
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="text">
+                   <string>&lt; Sebelumnya</string>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>pageBtn</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnNextDenda">
+                  <property name="cursor">
+                   <cursorShape>PointingHandCursor</cursorShape>
+                  </property>
+                  <property name="text">
+                   <string>Berikutnya &gt;</string>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>pageBtn</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+            <widget class="QWidget" name="tabLaporan">
+             <attribute name="title">
+              <string>Laporan Perpustakaan</string>
+             </attribute>
+             <layout class="QVBoxLayout" name="tabLaporanLayout">
+              <property name="spacing">
+               <number>14</number>
+              </property>
+              <property name="leftMargin">
+               <number>2</number>
+              </property>
+              <property name="topMargin">
+               <number>14</number>
+              </property>
+              <property name="rightMargin">
+               <number>2</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="filterLaporanLayout">
+                <property name="spacing">
+                 <number>14</number>
+                </property>
+                <item>
+                 <layout class="QVBoxLayout" name="groupJenisLaporan">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblJenisLaporan">
+                    <property name="text">
+                     <string>Jenis Laporan</string>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>filterLabel</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QComboBox" name="comboJenisLaporan">
+                    <property name="minimumSize">
+                     <size>
+                      <width>200</width>
+                      <height>34</height>
+                     </size>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>filterCombo</string>
+                    </property>
+                    <item>
+                     <property name="text">
+                      <string>Data Buku</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Data Anggota</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Peminjaman</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Pengembalian</string>
+                     </property>
+                    </item>
+                    <item>
+                     <property name="text">
+                      <string>Denda</string>
+                     </property>
+                    </item>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="groupDariTanggal">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblDariTanggal">
+                    <property name="text">
+                     <string>Dari Tanggal</string>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>filterLabel</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QDateEdit" name="dateDariTanggal">
+                    <property name="minimumSize">
+                     <size>
+                      <width>155</width>
+                      <height>34</height>
+                     </size>
+                    </property>
+                    <property name="displayFormat">
+                     <string>dd MMM yyyy</string>
+                    </property>
+                    <property name="calendarPopup">
+                     <bool>true</bool>
+                    </property>
+                    <property name="date">
+                     <date>
+                      <year>2026</year>
+                      <month>10</month>
+                      <day>1</day>
+                     </date>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>dateFilter</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="groupSampaiTanggal">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblSampaiTanggal">
+                    <property name="text">
+                     <string>Sampai Tanggal</string>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>filterLabel</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QDateEdit" name="dateSampaiTanggal">
+                    <property name="minimumSize">
+                     <size>
+                      <width>155</width>
+                      <height>34</height>
+                     </size>
+                    </property>
+                    <property name="displayFormat">
+                     <string>dd MMM yyyy</string>
+                    </property>
+                    <property name="calendarPopup">
+                     <bool>true</bool>
+                    </property>
+                    <property name="date">
+                     <date>
+                      <year>2026</year>
+                      <month>12</month>
+                      <day>5</day>
+                     </date>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>dateFilter</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QVBoxLayout" name="groupBtnLaporan">
+                  <property name="spacing">
+                   <number>4</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="lblSpacerBtn">
+                    <property name="text">
+                     <string> </string>
+                    </property>
+                    <property name="class" stdset="0">
+                     <string>filterLabel</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <layout class="QHBoxLayout" name="btnLaporanRow">
+                    <property name="spacing">
+                     <number>8</number>
+                    </property>
+                    <item>
+                     <widget class="QPushButton" name="btnTampilkanLaporan">
+                      <property name="cursor">
+                       <cursorShape>PointingHandCursor</cursorShape>
+                      </property>
+                      <property name="text">
+                       <string> Tampilkan Laporan</string>
+                      </property>
+                      <property name="icon">
+                       <iconset>
+                        <normaloff>icons/search_blue.svg</normaloff>icons/search_blue.svg</iconset>
+                      </property>
+                      <property name="iconSize">
+                       <size>
+                        <width>15</width>
+                        <height>15</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                    <item>
+                     <widget class="QPushButton" name="btnExportCsv">
+                      <property name="cursor">
+                       <cursorShape>PointingHandCursor</cursorShape>
+                      </property>
+                      <property name="text">
+                       <string> Export CSV</string>
+                      </property>
+                      <property name="icon">
+                       <iconset>
+                        <normaloff>icons/export_csv.svg</normaloff>icons/export_csv.svg</iconset>
+                      </property>
+                      <property name="iconSize">
+                       <size>
+                        <width>15</width>
+                        <height>15</height>
+                       </size>
+                      </property>
+                     </widget>
+                    </item>
+                   </layout>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <spacer name="spacerLaporanFilter">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QTableWidget" name="tableLaporan">
+                <property name="editTriggers">
+                 <set>QAbstractItemView::NoEditTriggers</set>
+                </property>
+                <property name="alternatingRowColors">
+                 <bool>true</bool>
+                </property>
+                <property name="selectionMode">
+                 <enum>QAbstractItemView::SingleSelection</enum>
+                </property>
+                <property name="selectionBehavior">
+                 <enum>QAbstractItemView::SelectRows</enum>
+                </property>
+                <property name="showGrid">
+                 <bool>false</bool>
+                </property>
+                <property name="rowCount">
+                 <number>4</number>
+                </property>
+                <property name="columnCount">
+                 <number>6</number>
+                </property>
+                <attribute name="horizontalHeaderStretchLastSection">
+                 <bool>true</bool>
+                </attribute>
+                <attribute name="verticalHeaderVisible">
+                 <bool>false</bool>
+                </attribute>
+                <attribute name="verticalHeaderDefaultSectionSize">
+                 <number>38</number>
+                </attribute>
+                <row/>
+                <row/>
+                <row/>
+                <row/>
+                <column>
+                 <property name="text">
+                  <string>Kode Buku</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Judul Buku</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Kategori</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Tgl Terdaftar</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Stok</string>
+                 </property>
+                </column>
+                <column>
+                 <property name="text">
+                  <string>Status</string>
+                 </property>
+                </column>
+
+                <item row="0" column="0"><property name="text"><string>BK-001</string></property></item>
+                <item row="0" column="1"><property name="text"><string>Clean Code: A Handbook of Agile Software</string></property></item>
+                <item row="0" column="2"><property name="text"><string>Teknologi</string></property></item>
+                <item row="0" column="3"><property name="text"><string>05 Okt 2026</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="0" column="4"><property name="text"><string>12</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="0" column="5"><property name="text"><string>Tersedia</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="1" column="0"><property name="text"><string>BK-002</string></property></item>
+                <item row="1" column="1"><property name="text"><string>Arsitektur Sistem Basis Data Terdistribusi</string></property></item>
+                <item row="1" column="2"><property name="text"><string>Teknologi</string></property></item>
+                <item row="1" column="3"><property name="text"><string>14 Okt 2026</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="1" column="4"><property name="text"><string>8</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="1" column="5"><property name="text"><string>Tersedia</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="2" column="0"><property name="text"><string>BK-003</string></property></item>
+                <item row="2" column="1"><property name="text"><string>Statistika Terapan untuk Informatika</string></property></item>
+                <item row="2" column="2"><property name="text"><string>Sains &amp; Matematika</string></property></item>
+                <item row="2" column="3"><property name="text"><string>28 Okt 2026</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="2" column="4"><property name="text"><string>6</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="2" column="5"><property name="text"><string>Tersedia</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+
+                <item row="3" column="0"><property name="text"><string>BK-004</string></property></item>
+                <item row="3" column="1"><property name="text"><string>Pemrograman Python &amp; PyQt5 Modern</string></property></item>
+                <item row="3" column="2"><property name="text"><string>Teknologi</string></property></item>
+                <item row="3" column="3"><property name="text"><string>12 Nov 2026</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="3" column="4"><property name="text"><string>10</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+                <item row="3" column="5"><property name="text"><string>Tersedia</string></property><property name="textAlignment"><set>AlignCenter</set></property></item>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="footerLaporanLayout">
+                <property name="spacing">
+                 <number>10</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lblRingkasanLaporan">
+                  <property name="text">
+                   <string>Laporan: Data Buku • Periode 01 Oct 2026 s/d 05 Dec 2026 • Total: 4 data</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="spacerFooterLaporan">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>40</width>
+                    <height>20</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lblInfoLaporan">
+                  <property name="text">
+                   <string>Menampilkan 4 baris hasil filter</string>
+                  </property>
+                  <property name="class" stdset="0">
+                   <string>infoHalaman</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
