@@ -178,14 +178,13 @@ QTableWidget#tableBuku {
 }
 
 QHeaderView::section {
-    background-color: #F1F5F9;
-    color: #334155;
+    background-color: #18498B;
+    color: #FFFFFF;
     font-weight: bold;
     font-size: 12px;
     padding: 9px 10px;
     border: none;
-    border-bottom: 1px solid #CBD5E1;
-    border-right: 1px solid #E2E8F0;
+    border-right: 1px solid #2B5FA3;
 }
 
 /* Footer Action &amp; Pagination Buttons */
