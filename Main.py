@@ -35,30 +35,38 @@ class AppController:
     def show_login(self):
         self.login = HalamanLogin()
         self.login.show()
-        if hasattr(self.login, "pushButton"):
-            self.login.pushButton.clicked.connect(self.proses_login)
+        self.login.btnLogin.clicked.connect(self.proses_login)
 
     def proses_login(self):
-        username = self.login.lineEdit.text() if hasattr(self.login, "lineEdit") else ""
-        password = self.login.lineEdit_2.text() if hasattr(self.login, "lineEdit_2") else ""
+        username = self.login.inputUsername.text().strip()
+        password = self.login.inputPassword.text()
 
         if not username or not password:
-            QtWidgets.QMessageBox.warning(None, "Error", "Isi semua field!")
+            QtWidgets.QMessageBox.warning(
+                self.login, "Error", "Isi semua field!"
+            )
             return
 
         user = User()
         level = user.login(username, password)
 
-        if level:
+        if level == "admin":
             self.login.close()
-            if level == "Admin":
-                self.window = HalamanAdmin(on_logout=self.logout)
-                self.window.show()
-            elif level == "Anggota":
-                self.window = HalamanAnggota(username=username, on_logout=self.logout)
-                self.window.show()
+            self.window = HalamanAdmin(on_logout=self.logout)
+            self.window.show()
+
+        elif level == "anggota":
+            self.login.close()
+            self.window = HalamanAnggota(
+                username=username,
+                on_logout=self.logout
+            )
+            self.window.show()
+
         else:
-            QtWidgets.QMessageBox.warning(None, "Error", "Login gagal!")
+            QtWidgets.QMessageBox.warning(
+                self.login, "Error", "Login gagal!"
+            )
 
 
 if __name__ == "__main__":
