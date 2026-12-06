@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.denda_anggota import Ui_MainWindow as DendaAnggotaUI
+from ui.denda_anggota import Ui_DendaAnggotaWindow as DendaAnggotaUI
 from model.Transaksi import Transaksi
 
 

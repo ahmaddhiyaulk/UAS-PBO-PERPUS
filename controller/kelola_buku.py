@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.kelola_buku import Ui_MainWindow as KelolaBukuUI
+from ui.kelola_buku import Ui_KelolaBukuWindow as KelolaBukuUI
 from controller.dialog_admin import Dialog_tambah_buku as TambahBukuUI
 from controller.dialog_admin import Dialog_ubah_buku as UbahBukuUI
 from model.Buku import Buku

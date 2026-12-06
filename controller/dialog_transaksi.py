@@ -1,8 +1,8 @@
 from PyQt5 import QtWidgets
-from ui.dialog_catat_pengembalian import Ui_Dialog as CatatPengembalianUI
-from ui.dialog_catat_pembayaran_denda import Ui_Dialog as CatatPembayaranDendaUI
-from ui.dialog_detail_buku import Ui_Dialog as DetailBukuUI
-from ui.dialog_pilih_buku import Ui_Dialog as PilihBukuUI
+from ui.dialog_catat_pengembalian import Ui_DialogCatatPengembalian as CatatPengembalianUI
+from ui.dialog_catat_pembayaran_denda import Ui_DialogCatatPembayaranDenda as CatatPembayaranDendaUI
+from ui.dialog_detail_buku import Ui_DialogDetailBuku as DetailBukuUI
+from ui.dialog_pilih_buku import Ui_DialogPilihBuku as PilihBukuUI
 from model.Transaksi import Transaksi
 from model.Buku import Buku
 

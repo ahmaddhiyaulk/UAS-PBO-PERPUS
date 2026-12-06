@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.transaksi_pinjam_kembali import Ui_MainWindow as TransaksiUI
+from ui.transaksi_pinjam_kembali import Ui_TransaksiPinjamKembaliWindow as TransaksiUI
 from controller.dialog_transaksi import Dialog_catat_pengembalian
 from model.Transaksi import Transaksi
 

@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.riwayat_peminjaman import Ui_MainWindow as RiwayatUI
+from ui.riwayat_peminjaman import Ui_RiwayatPeminjamanWindow as RiwayatUI
 from model.Transaksi import Transaksi
 
 

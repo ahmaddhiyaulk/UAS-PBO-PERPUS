@@ -1,9 +1,9 @@
 from PyQt5 import QtWidgets
-from ui.dialog_tambah_anggota import Ui_Dialog as TambahAnggotaUI
-from ui.dialog_tambah_buku import Ui_Dialog as TambahBukuUI
-from ui.dialog_ubah_buku import Ui_Dialog as UbahBukuUI
-from ui.dialog_tambah_kategori import Ui_Dialog as TambahKategoriUI
-from ui.dialog_ubah_kategori import Ui_Dialog as UbahKategoriUI
+from ui.dialog_tambah_anggota import Ui_DialogTambahAnggota as TambahAnggotaUI
+from ui.dialog_tambah_buku import Ui_DialogTambahBuku as TambahBukuUI
+from ui.dialog_ubah_buku import Ui_DialogUbahBuku as UbahBukuUI
+from ui.dialog_tambah_kategori import Ui_DialogTambahKategori as TambahKategoriUI
+from ui.dialog_ubah_kategori import Ui_DialogUbahKategori as UbahKategoriUI
 from model.User import User
 from model.Buku import Buku
 from model.Kategori import Kategori

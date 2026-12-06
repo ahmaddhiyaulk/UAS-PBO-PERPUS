@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.ajukan_peminjaman import Ui_MainWindow as AjukanPeminjamanUI
+from ui.ajukan_peminjaman import Ui_AjukanPeminjamanWindow as AjukanPeminjamanUI
 from controller.dialog_transaksi import Dialog_pilih_buku
 from model.Transaksi import Transaksi
 

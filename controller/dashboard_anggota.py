@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.dashboard_anggota import Ui_MainWindow as AnggotaUI
+from ui.dashboard_anggota import Ui_DashboardAnggotaWindow as AnggotaUI
 from controller.katalog_buku import HalamanKatalogBuku
 from controller.ajukan_peminjaman import HalamanAjukanPeminjaman
 from controller.riwayat_peminjaman import HalamanRiwayatPeminjaman

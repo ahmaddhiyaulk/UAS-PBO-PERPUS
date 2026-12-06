@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.katalog_buku import Ui_MainWindow as KatalogBukuUI
+from ui.katalog_buku import Ui_KatalogBukuWindow as KatalogBukuUI
 from controller.dialog_transaksi import Dialog_detail_buku
 from model.Buku import Buku
 

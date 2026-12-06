@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.kelola_anggota import Ui_MainWindow as KelolaAnggotaUI
+from ui.kelola_anggota import Ui_KelolaAnggotaWindow as KelolaAnggotaUI
 from controller.dialog_admin import Dialog_tambah_anggota as TambahAnggotaUI
 from model.User import User
 

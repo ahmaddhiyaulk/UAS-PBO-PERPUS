@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.kelola_kategori import Ui_MainWindow as KelolaKategoriUI
+from ui.kelola_kategori import Ui_KelolaKategoriWindow as KelolaKategoriUI
 from controller.dialog_admin import Dialog_tambah_kategori as TambahKategoriUI
 from controller.dialog_admin import Dialog_ubah_kategori as UbahKategoriUI
 from model.Kategori import Kategori

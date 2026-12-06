@@ -1,5 +1,5 @@
 from PyQt5 import QtWidgets
-from ui.denda_dan_laporan import Ui_MainWindow as DendaLaporanUI
+from ui.denda_dan_laporan import Ui_DendaDanLaporanWindow as DendaLaporanUI
 from controller.dialog_transaksi import Dialog_catat_pembayaran_denda
 from model.Transaksi import Transaksi
 

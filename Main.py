@@ -1,6 +1,6 @@
 from PyQt5 import QtWidgets
 import sys
-from ui.login_anggota import Ui_MainWindow as LoginUI
+from ui.login_anggota import Ui_LoginAnggotaWindow as LoginUI
 from controller.dashboard_admin import HalamanAdmin
 from controller.dashboard_anggota import HalamanAnggota
 from model.User import User
