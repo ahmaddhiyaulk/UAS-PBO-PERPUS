@@ -15,7 +15,6 @@ class Ui_DialogCatatPembayaranDenda(object):
     def setupUi(self, DialogCatatPembayaranDenda):
         DialogCatatPembayaranDenda.setObjectName("DialogCatatPembayaranDenda")
         DialogCatatPembayaranDenda.resize(460, 465)
-        DialogCatatPembayaranDenda.setModal(True)
         DialogCatatPembayaranDenda.setStyleSheet("QDialog {\n"
 "    background-color: #FFFFFF;\n"
 "    font-family: \"Segoe UI\", Arial, sans-serif;\n"
@@ -108,6 +107,7 @@ class Ui_DialogCatatPembayaranDenda(object):
 "    background-color: #059669;\n"
 "}\n"
 "")
+        DialogCatatPembayaranDenda.setModal(True)
         self.verticalLayout = QtWidgets.QVBoxLayout(DialogCatatPembayaranDenda)
         self.verticalLayout.setContentsMargins(24, 22, 24, 22)
         self.verticalLayout.setSpacing(12)
@@ -168,18 +168,6 @@ class Ui_DialogCatatPembayaranDenda(object):
         self.rowBayarLayout = QtWidgets.QHBoxLayout()
         self.rowBayarLayout.setSpacing(12)
         self.rowBayarLayout.setObjectName("rowBayarLayout")
-        self.groupMetodeBayar = QtWidgets.QVBoxLayout()
-        self.groupMetodeBayar.setSpacing(4)
-        self.groupMetodeBayar.setObjectName("groupMetodeBayar")
-        self.lblMetodeBayar = QtWidgets.QLabel(DialogCatatPembayaranDenda)
-        self.lblMetodeBayar.setObjectName("lblMetodeBayar")
-        self.groupMetodeBayar.addWidget(self.lblMetodeBayar)
-        self.comboMetodeBayar = QtWidgets.QComboBox(DialogCatatPembayaranDenda)
-        self.comboMetodeBayar.setObjectName("comboMetodeBayar")
-        self.comboMetodeBayar.addItem("")
-        self.comboMetodeBayar.addItem("")
-        self.groupMetodeBayar.addWidget(self.comboMetodeBayar)
-        self.rowBayarLayout.addLayout(self.groupMetodeBayar)
         self.groupTglBayar = QtWidgets.QVBoxLayout()
         self.groupTglBayar.setSpacing(4)
         self.groupTglBayar.setObjectName("groupTglBayar")
@@ -239,10 +227,6 @@ class Ui_DialogCatatPembayaranDenda(object):
         self.lblJumlahBayar.setProperty("class", _translate("DialogCatatPembayaranDenda", "fieldLabel"))
         self.inputJumlahBayar.setText(_translate("DialogCatatPembayaranDenda", "3000"))
         self.inputJumlahBayar.setPlaceholderText(_translate("DialogCatatPembayaranDenda", "Masukkan nominal pembayaran..."))
-        self.lblMetodeBayar.setText(_translate("DialogCatatPembayaranDenda", "Metode Pembayaran"))
-        self.lblMetodeBayar.setProperty("class", _translate("DialogCatatPembayaranDenda", "fieldLabel"))
-        self.comboMetodeBayar.setItemText(0, _translate("DialogCatatPembayaranDenda", "Tunai"))
-        self.comboMetodeBayar.setItemText(1, _translate("DialogCatatPembayaranDenda", "QRIS / Transfer"))
         self.lblTglBayar.setText(_translate("DialogCatatPembayaranDenda", "Tanggal Bayar"))
         self.lblTglBayar.setProperty("class", _translate("DialogCatatPembayaranDenda", "fieldLabel"))
         self.dateTanggalBayar.setDisplayFormat(_translate("DialogCatatPembayaranDenda", "dd MMM yyyy"))

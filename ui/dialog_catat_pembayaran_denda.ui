@@ -13,13 +13,10 @@
   <property name="windowTitle">
    <string>Catat Pembayaran Denda</string>
   </property>
-  <property name="modal">
-   <bool>true</bool>
-  </property>
   <property name="styleSheet">
    <string notr="true">QDialog {
     background-color: #FFFFFF;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
 }
 
 QLabel#dialogTitle {
@@ -109,6 +106,9 @@ QPushButton#btnSimpanPembayaran:hover {
     background-color: #059669;
 }
 </string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
@@ -283,37 +283,6 @@ QPushButton#btnSimpanPembayaran:hover {
      <property name="spacing">
       <number>12</number>
      </property>
-     <item>
-      <layout class="QVBoxLayout" name="groupMetodeBayar">
-       <property name="spacing">
-        <number>4</number>
-       </property>
-       <item>
-        <widget class="QLabel" name="lblMetodeBayar">
-         <property name="text">
-          <string>Metode Pembayaran</string>
-         </property>
-         <property name="class" stdset="0">
-          <string>fieldLabel</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboMetodeBayar">
-         <item>
-          <property name="text">
-           <string>Tunai</string>
-          </property>
-         </item>
-         <item>
-          <property name="text">
-           <string>QRIS / Transfer</string>
-          </property>
-         </item>
-        </widget>
-       </item>
-      </layout>
-     </item>
      <item>
       <layout class="QVBoxLayout" name="groupTglBayar">
        <property name="spacing">

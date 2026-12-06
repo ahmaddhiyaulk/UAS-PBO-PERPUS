@@ -15,7 +15,6 @@ class Ui_DialogCatatPengembalian(object):
     def setupUi(self, DialogCatatPengembalian):
         DialogCatatPengembalian.setObjectName("DialogCatatPengembalian")
         DialogCatatPengembalian.resize(460, 485)
-        DialogCatatPengembalian.setModal(True)
         DialogCatatPengembalian.setStyleSheet("QDialog {\n"
 "    background-color: #FFFFFF;\n"
 "    font-family: \"Segoe UI\", Arial, sans-serif;\n"
@@ -104,6 +103,7 @@ class Ui_DialogCatatPengembalian(object):
 "    background-color: #059669;\n"
 "}\n"
 "")
+        DialogCatatPengembalian.setModal(True)
         self.verticalLayout = QtWidgets.QVBoxLayout(DialogCatatPengembalian)
         self.verticalLayout.setContentsMargins(24, 22, 24, 22)
         self.verticalLayout.setSpacing(12)
@@ -166,15 +166,6 @@ class Ui_DialogCatatPengembalian(object):
         self.groupKondisi = QtWidgets.QVBoxLayout()
         self.groupKondisi.setSpacing(4)
         self.groupKondisi.setObjectName("groupKondisi")
-        self.lblKondisi = QtWidgets.QLabel(DialogCatatPengembalian)
-        self.lblKondisi.setObjectName("lblKondisi")
-        self.groupKondisi.addWidget(self.lblKondisi)
-        self.comboKondisiBuku = QtWidgets.QComboBox(DialogCatatPengembalian)
-        self.comboKondisiBuku.setObjectName("comboKondisiBuku")
-        self.comboKondisiBuku.addItem("")
-        self.comboKondisiBuku.addItem("")
-        self.comboKondisiBuku.addItem("")
-        self.groupKondisi.addWidget(self.comboKondisiBuku)
         self.verticalLayout.addLayout(self.groupKondisi)
         self.groupDenda = QtWidgets.QVBoxLayout()
         self.groupDenda.setSpacing(4)
@@ -233,11 +224,6 @@ class Ui_DialogCatatPengembalian(object):
         self.lblTglKembali.setText(_translate("DialogCatatPengembalian", "Tanggal Dikembalikan"))
         self.lblTglKembali.setProperty("class", _translate("DialogCatatPengembalian", "fieldLabel"))
         self.dateDikembalikan.setDisplayFormat(_translate("DialogCatatPengembalian", "dd MMM yyyy"))
-        self.lblKondisi.setText(_translate("DialogCatatPengembalian", "Kondisi Buku Saat Kembali"))
-        self.lblKondisi.setProperty("class", _translate("DialogCatatPengembalian", "fieldLabel"))
-        self.comboKondisiBuku.setItemText(0, _translate("DialogCatatPengembalian", "Baik / Lengkap"))
-        self.comboKondisiBuku.setItemText(1, _translate("DialogCatatPengembalian", "Rusak Ringan"))
-        self.comboKondisiBuku.setItemText(2, _translate("DialogCatatPengembalian", "Rusak Berat / Hilang"))
         self.lblDenda.setText(_translate("DialogCatatPengembalian", "Total Denda Keterlambatan (Otomatis)"))
         self.lblDenda.setProperty("class", _translate("DialogCatatPengembalian", "fieldLabel"))
         self.inputTotalDenda.setText(_translate("DialogCatatPengembalian", "Rp 3.000 (Terlambat 3 hari)"))

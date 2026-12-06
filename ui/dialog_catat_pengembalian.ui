@@ -13,13 +13,10 @@
   <property name="windowTitle">
    <string>Catat Pengembalian Buku</string>
   </property>
-  <property name="modal">
-   <bool>true</bool>
-  </property>
   <property name="styleSheet">
    <string notr="true">QDialog {
     background-color: #FFFFFF;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
 }
 
 QLabel#dialogTitle {
@@ -105,6 +102,9 @@ QPushButton#btnKonfirmasiKembali:hover {
     background-color: #059669;
 }
 </string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
@@ -285,35 +285,6 @@ QPushButton#btnKonfirmasiKembali:hover {
      <property name="spacing">
       <number>4</number>
      </property>
-     <item>
-      <widget class="QLabel" name="lblKondisi">
-       <property name="text">
-        <string>Kondisi Buku Saat Kembali</string>
-       </property>
-       <property name="class" stdset="0">
-        <string>fieldLabel</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QComboBox" name="comboKondisiBuku">
-       <item>
-        <property name="text">
-         <string>Baik / Lengkap</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Rusak Ringan</string>
-        </property>
-       </item>
-       <item>
-        <property name="text">
-         <string>Rusak Berat / Hilang</string>
-        </property>
-       </item>
-      </widget>
-     </item>
     </layout>
    </item>
    <item>
