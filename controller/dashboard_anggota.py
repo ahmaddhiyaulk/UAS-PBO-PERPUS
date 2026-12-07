@@ -1,80 +1,92 @@
+from datetime import date
 from PyQt5 import QtWidgets
 from ui.dashboard_anggota import Ui_DashboardAnggotaWindow as AnggotaUI
-from controller.katalog_buku import HalamanKatalogBuku
-from controller.ajukan_peminjaman import HalamanAjukanPeminjaman
-from controller.riwayat_peminjaman import HalamanRiwayatPeminjaman
-from controller.denda_anggota import HalamanDendaAnggota
+from controller.common import (
+    bind_anggota_sidebar,
+    fill_table,
+    format_date_str,
+    format_number,
+    format_rupiah,
+    parse_date,
+)
 from model.Transaksi import Transaksi
 
 
 class HalamanAnggota(QtWidgets.QMainWindow, AnggotaUI):
-    def __init__(self, username="", on_logout=None):
+    def __init__(self, username="", on_logout=None, navigate=None, user_info=None):
         super().__init__()
         self.setupUi(self)
         self.username = username
         self.on_logout = on_logout
+        self.navigate = navigate
+        self.user_info = user_info or {}
         self.transaksi = Transaksi()
-        self.sub_window = None
 
+        bind_anggota_sidebar(
+            self,
+            current_key="dashboard",
+            navigate=self.navigate,
+            on_logout=self.on_logout,
+            user_info=self.user_info,
+        )
+        self.btnRefresh.clicked.connect(self.tampil_tabel)
         self.tampil_tabel()
 
-        self._connect_if_exists("btn_katalog", self.buka_katalog)
-        self._connect_if_exists("pushButton_katalog", self.buka_katalog)
-        self._connect_if_exists("btn_ajukan_pinjam", self.buka_ajukan_peminjaman)
-        self._connect_if_exists("pushButton_pinjam", self.buka_ajukan_peminjaman)
-        self._connect_if_exists("btn_riwayat", self.buka_riwayat)
-        self._connect_if_exists("pushButton_riwayat", self.buka_riwayat)
-        self._connect_if_exists("btn_denda", self.buka_denda)
-        self._connect_if_exists("pushButton_denda", self.buka_denda)
-        self._connect_if_exists("btn_logout", self.kembali)
-        self._connect_if_exists("pushButton_logout", self.kembali)
-
-    def _connect_if_exists(self, attr_name, slot):
-        widget = getattr(self, attr_name, None)
-        if widget is not None and hasattr(widget, "clicked"):
-            widget.clicked.connect(slot)
+    def _nim(self):
+        return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
 
     def tampil_tabel(self):
+        nim = self._nim()
         try:
-            data = self.transaksi.select_by_anggota(self.username)
-            if hasattr(self, "tableWidget"):
-                self.tableWidget.setColumnCount(6)
-                self.tableWidget.setHorizontalHeaderLabels(
-                    ["ID Transaksi", "ID Buku", "Tgl Pinjam", "Tgl Kembali", "Status", "Denda"]
-                )
-                self.tableWidget.setRowCount(0)
-                for row_data in data:
-                    row = self.tableWidget.rowCount()
-                    self.tableWidget.insertRow(row)
-                    for col, val in enumerate(row_data):
-                        self.tableWidget.setItem(row, col, QtWidgets.QTableWidgetItem(str(val)))
+            pengaturan = self.transaksi.get_pengaturan()
+            maks_buku = pengaturan.get("maks_buku", 3)
+            detail_rows = self.transaksi.select_detail_transaksi(nim)
+            pengajuan_rows = self.transaksi.select_pengajuan(nim)
+            denda_rows = self.transaksi.select_denda(nim)
         except Exception:
-            pass
+            maks_buku = 3
+            detail_rows, pengajuan_rows, denda_rows = [], [], []
 
-    def buka_katalog(self):
-        self.sub_window = HalamanKatalogBuku()
-        self.sub_window.show()
+        today = date.today()
+        dipinjam = [r for r in detail_rows if r[10] is None]
+        menunggu = [r for r in pengajuan_rows if str(r[5]).lower() == "menunggu"]
+        sisa_kuota = max(0, maks_buku - len(dipinjam))
+        denda_belum = sum(int(d[9] or 0) for d in denda_rows if str(d[10]).lower() != "lunas")
 
-    def buka_ajukan_peminjaman(self):
-        self.sub_window = HalamanAjukanPeminjaman(self.username)
-        self.sub_window.show()
+        self.lblValDipinjam.setText(format_number(len(dipinjam)))
+        self.lblValMenunggu.setText(format_number(len(menunggu)))
+        self.lblValKuota.setText(f"{sisa_kuota} / {maks_buku}")
+        self.lblValDenda.setText(format_rupiah(denda_belum))
 
-    def buka_riwayat(self):
-        self.sub_window = HalamanRiwayatPeminjaman(self.username)
-        self.sub_window.show()
+        reminder_item = None
+        for r in dipinjam:
+            jt = parse_date(r[9])
+            if jt and jt <= today:
+                reminder_item = r
+                break
+        if reminder_item:
+            self.lblInfoBox.setText(
+                f"Pengingat: buku \"{reminder_item[6]}\" jatuh tempo pada {format_date_str(reminder_item[9])}. "
+                "Kembalikan ke petugas untuk menghindari denda."
+            )
+        elif dipinjam:
+            self.lblInfoBox.setText(
+                f"Buku \"{dipinjam[0][6]}\" sedang Anda pinjam hingga {format_date_str(dipinjam[0][9])}."
+            )
+        else:
+            self.lblInfoBox.setText("Tidak ada pinjaman aktif yang melewati jatuh tempo.")
 
-    def buka_denda(self):
-        self.sub_window = HalamanDendaAnggota(self.username)
-        self.sub_window.show()
-
-    def kembali(self):
-        reply = QtWidgets.QMessageBox.question(
-            None,
-            "Konfirmasi",
-            "Yakin ingin logout?",
-            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
-        )
-        if reply == QtWidgets.QMessageBox.Yes:
-            self.close()
-            if self.on_logout:
-                self.on_logout()
+        # tablePeminjaman: Kode, Judul Buku, Tgl Pinjam, Jatuh Tempo, Status
+        rows = []
+        for r in detail_rows:
+            jt = parse_date(r[9])
+            if r[10] is not None:
+                st = "Dikembalikan"
+            elif jt and today > jt:
+                st = "Terlambat"
+            else:
+                st = "Dipinjam"
+            rows.append((f"TRX-{int(r[1]):03d}", r[6], format_date_str(r[8]), format_date_str(r[9]), st))
+        for p in menunggu:
+            rows.append((f"PGJ-{int(p[0]):03d}", p[3], format_date_str(p[4]), "-", p[5]))
+        fill_table(self.tablePeminjaman, rows[:15])

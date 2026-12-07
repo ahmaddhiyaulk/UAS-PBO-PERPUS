@@ -117,28 +117,28 @@ QPushButton#btnProfile:hover {
 QFrame#frameStatBelumBayar {
     background-color: #FFFFFF;
     border: 1px solid #DCE2EA;
-    border-top: 3px solid #EF4444;
+    
     border-radius: 6px;
 }
 
 QFrame#frameStatLunas {
     background-color: #FFFFFF;
     border: 1px solid #DCE2EA;
-    border-top: 3px solid #10B981;
+    
     border-radius: 6px;
 }
 
 QFrame#frameStatTotalDenda {
     background-color: #FFFFFF;
     border: 1px solid #DCE2EA;
-    border-top: 3px solid #18498B;
+    
     border-radius: 6px;
 }
 
 QFrame#frameStatKasusDenda {
     background-color: #FFFFFF;
     border: 1px solid #DCE2EA;
-    border-top: 3px solid #F59E0B;
+    
     border-radius: 6px;
 }
 
@@ -155,25 +155,25 @@ QLabel.statValue {
 }
 
 QLabel#lblDescBelumBayar {
-    color: #DC2626;
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
 
 QLabel#lblDescLunas {
-    color: #10B981;
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
 
 QLabel#lblDescTotalDenda {
-    color: #18498B;
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
 
 QLabel#lblDescKasusDenda {
-    color: #D97706;
+    color: #64748B;
     font-size: 12px;
     font-weight: 600;
 }
@@ -245,14 +245,13 @@ QTableWidget {
 }
 
 QHeaderView::section {
-    background-color: #F1F5F9;
-    color: #1E293B;
+    background-color: #18498B;
+    color: #FFFFFF;
     font-weight: bold;
     font-size: 12px;
-    padding: 10px 10px;
+    padding: 9px 10px;
     border: none;
-    border-bottom: 1px solid #CBD5E1;
-    border-right: 1px solid #E2E8F0;
+    border-right: 1px solid #2B5FA3;
 }
 
 /* Action Buttons */

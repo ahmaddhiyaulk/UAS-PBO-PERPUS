@@ -15,25 +15,56 @@ class Dialog_tambah_anggota(QtWidgets.QDialog, TambahAnggotaUI):
         self.setupUi(self)
         self.user = User()
 
-        if hasattr(self, "pushButton"):
-            self.pushButton.clicked.connect(self.tambah_data)
-        if hasattr(self, "pushButton_2"):
-            self.pushButton_2.clicked.connect(self.reject)
+        self._muat_prodi()
+        self.btnSimpan.clicked.connect(self.tambah_data)
+        self.btnBersihkan.clicked.connect(self.bersihkan_form)
+        self.btnBatal.clicked.connect(self.reject)
+
+    def _muat_prodi(self):
+        try:
+            prodi_rows = self.user.select_prodi()
+            if prodi_rows:
+                self.comboProgramStudi.clear()
+                for id_prodi, nama_prodi in prodi_rows:
+                    self.comboProgramStudi.addItem(str(nama_prodi), id_prodi)
+        except Exception:
+            pass
+
+    def bersihkan_form(self):
+        self.inputNim.clear()
+        self.inputNamaLengkap.clear()
+        self.comboProgramStudi.setCurrentIndex(0)
+        self.inputNoHp.clear()
+        self.inputEmail.clear()
+        self.inputPassword.clear()
 
     def tambah_data(self):
-        id_anggota = self.lineEdit.text() if hasattr(self, "lineEdit") else ""
-        nama = self.lineEdit_2.text() if hasattr(self, "lineEdit_2") else ""
-        nim_nip = self.lineEdit_3.text() if hasattr(self, "lineEdit_3") else ""
-        prodi = self.lineEdit_4.text() if hasattr(self, "lineEdit_4") else ""
-        username = self.lineEdit_5.text() if hasattr(self, "lineEdit_5") else id_anggota
-        password = self.lineEdit_6.text() if hasattr(self, "lineEdit_6") else id_anggota
+        nim = self.inputNim.text().strip()
+        nama = self.inputNamaLengkap.text().strip()
+        prodi = self.comboProgramStudi.currentData() or self.comboProgramStudi.currentText().strip()
+        no_hp = self.inputNoHp.text().strip()
+        email = self.inputEmail.text().strip()
+        password = self.inputPassword.text()
 
-        if not id_anggota or not nama:
-            QtWidgets.QMessageBox.warning(self, "Error", "Data tidak boleh kosong!")
+        if not nim or not nama or not password:
+            QtWidgets.QMessageBox.warning(self, "Error", "NIM, Nama Lengkap, dan Password wajib diisi!")
             return
 
-        self.user.insert_data(id_anggota, nama, nim_nip, prodi, username, password, "Anggota")
-        self.accept()
+        try:
+            self.user.insert_data(
+                id_anggota=nim,
+                nama=nama,
+                nim_nip=nim,
+                prodi=prodi,
+                username=nim,
+                password=password,
+                level="Anggota",
+                no_hp=no_hp,
+                email=email,
+            )
+            self.accept()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Gagal Menyimpan", f"Terjadi kesalahan: {e}")
 
 
 class Dialog_tambah_buku(QtWidgets.QDialog, TambahBukuUI):
@@ -41,69 +72,102 @@ class Dialog_tambah_buku(QtWidgets.QDialog, TambahBukuUI):
         super().__init__()
         self.setupUi(self)
         self.buku = Buku()
+        self.kategori = Kategori()
 
-        if hasattr(self, "comboBox"):
-            self.comboBox.addItems(["Teknologi Informasi", "Sains", "Sastra", "Referensi", "Umum"])
-        if hasattr(self, "pushButton"):
-            self.pushButton.clicked.connect(self.tambah_data)
-        if hasattr(self, "pushButton_2"):
-            self.pushButton_2.clicked.connect(self.reject)
+        self.inputKodeBuku.clear()
+        self.inputKodeBuku.setPlaceholderText("Kosongkan untuk kode otomatis")
+        self._muat_kategori()
+        self.btnSimpan.clicked.connect(self.tambah_data)
+        self.btnBatal.clicked.connect(self.reject)
+
+    def _muat_kategori(self):
+        try:
+            rows = self.kategori.select_data_tabel()
+            if rows:
+                self.comboKategori.clear()
+                for id_kat, nama_kat, _ in rows:
+                    self.comboKategori.addItem(str(nama_kat), id_kat)
+        except Exception:
+            pass
 
     def tambah_data(self):
-        id_buku = self.lineEdit.text() if hasattr(self, "lineEdit") else ""
-        judul = self.lineEdit_2.text() if hasattr(self, "lineEdit_2") else ""
-        penulis = self.lineEdit_3.text() if hasattr(self, "lineEdit_3") else ""
-        penerbit = self.lineEdit_4.text() if hasattr(self, "lineEdit_4") else ""
-        tahun = self.lineEdit_5.text() if hasattr(self, "lineEdit_5") else "2026"
-        kategori = self.comboBox.currentText() if hasattr(self, "comboBox") else "Umum"
-        stok = self.spinBox.value() if hasattr(self, "spinBox") else 1
+        id_buku = self.inputKodeBuku.text().strip()
+        judul = self.inputJudulBuku.text().strip()
+        pengarang = self.inputPengarang.text().strip()
+        penerbit = self.inputPenerbit.text().strip()
+        tahun = str(self.spinTahunTerbit.value())
+        kategori = self.comboKategori.currentData() or self.comboKategori.currentText().strip()
+        stok = self.spinStok.value()
 
-        if not id_buku or not judul:
-            QtWidgets.QMessageBox.warning(self, "Error", "Data tidak boleh kosong!")
+        if not judul or not pengarang:
+            QtWidgets.QMessageBox.warning(self, "Error", "Judul Buku dan Pengarang tidak boleh kosong!")
             return
 
-        self.buku.insert_data(id_buku, judul, penulis, penerbit, tahun, kategori, stok)
-        self.accept()
+        try:
+            self.buku.insert_data(id_buku, judul, pengarang, penerbit, tahun, kategori, stok)
+            self.accept()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Gagal Menyimpan", f"Terjadi kesalahan: {e}")
 
 
 class Dialog_ubah_buku(QtWidgets.QDialog, UbahBukuUI):
-    def __init__(self, id_buku, judul, penulis, penerbit, tahun, kategori, stok):
+    def __init__(self, id_buku, judul, pengarang, penerbit, tahun, kategori, stok):
         super().__init__()
         self.setupUi(self)
         self.buku = Buku()
+        self.kategori = Kategori()
+        self.id_buku = int(id_buku)
 
-        if hasattr(self, "comboBox"):
-            self.comboBox.addItems(["Teknologi Informasi", "Sains", "Sastra", "Referensi", "Umum"])
-            self.comboBox.setCurrentText(str(kategori))
-        if hasattr(self, "lineEdit"):
-            self.lineEdit.setText(str(id_buku))
-        if hasattr(self, "lineEdit_2"):
-            self.lineEdit_2.setText(str(judul))
-        if hasattr(self, "lineEdit_3"):
-            self.lineEdit_3.setText(str(penulis))
-        if hasattr(self, "lineEdit_4"):
-            self.lineEdit_4.setText(str(penerbit))
-        if hasattr(self, "lineEdit_5"):
-            self.lineEdit_5.setText(str(tahun))
-        if hasattr(self, "spinBox"):
-            self.spinBox.setValue(int(stok))
+        self._muat_kategori()
+        self.dialogSubtitle.setText(f"Mengubah: {judul}")
+        self.inputKodeBuku.setText(f"BK-{self.id_buku:03d}")
+        self.inputJudulBuku.setText(str(judul))
+        self.inputPengarang.setText(str(pengarang))
+        self.inputPenerbit.setText("" if str(penerbit) == "-" else str(penerbit))
 
-        if hasattr(self, "pushButton"):
-            self.pushButton.clicked.connect(self.ubah_data)
-        if hasattr(self, "pushButton_2"):
-            self.pushButton_2.clicked.connect(self.reject)
+        idx = self.comboKategori.findText(str(kategori))
+        if idx >= 0:
+            self.comboKategori.setCurrentIndex(idx)
+
+        try:
+            self.spinTahunTerbit.setValue(int(tahun))
+        except (ValueError, TypeError):
+            pass
+        try:
+            self.spinStok.setValue(int(stok))
+        except (ValueError, TypeError):
+            pass
+
+        self.btnSimpanPerubahan.clicked.connect(self.ubah_data)
+        self.btnBatal.clicked.connect(self.reject)
+
+    def _muat_kategori(self):
+        try:
+            rows = self.kategori.select_data_tabel()
+            if rows:
+                self.comboKategori.clear()
+                for id_kat, nama_kat, _ in rows:
+                    self.comboKategori.addItem(str(nama_kat), id_kat)
+        except Exception:
+            pass
 
     def ubah_data(self):
-        id_buku = self.lineEdit.text() if hasattr(self, "lineEdit") else ""
-        judul = self.lineEdit_2.text() if hasattr(self, "lineEdit_2") else ""
-        penulis = self.lineEdit_3.text() if hasattr(self, "lineEdit_3") else ""
-        penerbit = self.lineEdit_4.text() if hasattr(self, "lineEdit_4") else ""
-        tahun = self.lineEdit_5.text() if hasattr(self, "lineEdit_5") else "2026"
-        kategori = self.comboBox.currentText() if hasattr(self, "comboBox") else "Umum"
-        stok = self.spinBox.value() if hasattr(self, "spinBox") else 1
+        judul = self.inputJudulBuku.text().strip()
+        pengarang = self.inputPengarang.text().strip()
+        penerbit = self.inputPenerbit.text().strip()
+        tahun = str(self.spinTahunTerbit.value())
+        kategori = self.comboKategori.currentData() or self.comboKategori.currentText().strip()
+        stok = self.spinStok.value()
 
-        self.buku.update_data(judul, penulis, penerbit, tahun, kategori, stok, id_buku)
-        self.accept()
+        if not judul or not pengarang:
+            QtWidgets.QMessageBox.warning(self, "Error", "Judul Buku dan Pengarang tidak boleh kosong!")
+            return
+
+        try:
+            self.buku.update_data(judul, pengarang, penerbit, tahun, kategori, stok, self.id_buku)
+            self.accept()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Gagal Mengubah", f"Terjadi kesalahan: {e}")
 
 
 class Dialog_tambah_kategori(QtWidgets.QDialog, TambahKategoriUI):
@@ -112,22 +176,25 @@ class Dialog_tambah_kategori(QtWidgets.QDialog, TambahKategoriUI):
         self.setupUi(self)
         self.kategori = Kategori()
 
-        if hasattr(self, "pushButton"):
-            self.pushButton.clicked.connect(self.tambah_data)
-        if hasattr(self, "pushButton_2"):
-            self.pushButton_2.clicked.connect(self.reject)
+        self.inputKodeKategori.clear()
+        self.inputKodeKategori.setPlaceholderText("Kosongkan untuk kode otomatis")
+        self.btnSimpan.clicked.connect(self.tambah_data)
+        self.btnBatal.clicked.connect(self.reject)
 
     def tambah_data(self):
-        id_kategori = self.lineEdit.text() if hasattr(self, "lineEdit") else ""
-        nama_kategori = self.lineEdit_2.text() if hasattr(self, "lineEdit_2") else ""
-        deskripsi = self.lineEdit_3.text() if hasattr(self, "lineEdit_3") else ""
+        id_kategori = self.inputKodeKategori.text().strip()
+        nama_kategori = self.inputNamaKategori.text().strip()
+        deskripsi = self.inputKeterangan.toPlainText().strip()
 
-        if not id_kategori or not nama_kategori:
-            QtWidgets.QMessageBox.warning(self, "Error", "Data tidak boleh kosong!")
+        if not nama_kategori:
+            QtWidgets.QMessageBox.warning(self, "Error", "Nama Kategori tidak boleh kosong!")
             return
 
-        self.kategori.insert_data(id_kategori, nama_kategori, deskripsi)
-        self.accept()
+        try:
+            self.kategori.insert_data(id_kategori, nama_kategori, deskripsi)
+            self.accept()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Gagal Menyimpan", f"Terjadi kesalahan: {e}")
 
 
 class Dialog_ubah_kategori(QtWidgets.QDialog, UbahKategoriUI):
@@ -135,23 +202,26 @@ class Dialog_ubah_kategori(QtWidgets.QDialog, UbahKategoriUI):
         super().__init__()
         self.setupUi(self)
         self.kategori = Kategori()
+        self.id_kategori = int(id_kategori)
 
-        if hasattr(self, "lineEdit"):
-            self.lineEdit.setText(str(id_kategori))
-        if hasattr(self, "lineEdit_2"):
-            self.lineEdit_2.setText(str(nama_kategori))
-        if hasattr(self, "lineEdit_3"):
-            self.lineEdit_3.setText(str(deskripsi))
+        self.dialogSubtitle.setText(f"Mengubah: {nama_kategori}")
+        self.inputKodeKategori.setText(f"KT-{self.id_kategori:03d}")
+        self.inputNamaKategori.setText(str(nama_kategori))
+        self.inputKeterangan.setPlainText(str(deskripsi or ""))
 
-        if hasattr(self, "pushButton"):
-            self.pushButton.clicked.connect(self.ubah_data)
-        if hasattr(self, "pushButton_2"):
-            self.pushButton_2.clicked.connect(self.reject)
+        self.btnSimpanPerubahan.clicked.connect(self.ubah_data)
+        self.btnBatal.clicked.connect(self.reject)
 
     def ubah_data(self):
-        id_kategori = self.lineEdit.text() if hasattr(self, "lineEdit") else ""
-        nama_kategori = self.lineEdit_2.text() if hasattr(self, "lineEdit_2") else ""
-        deskripsi = self.lineEdit_3.text() if hasattr(self, "lineEdit_3") else ""
+        nama_kategori = self.inputNamaKategori.text().strip()
+        deskripsi = self.inputKeterangan.toPlainText().strip()
 
-        self.kategori.update_data(nama_kategori, deskripsi, id_kategori)
-        self.accept()
+        if not nama_kategori:
+            QtWidgets.QMessageBox.warning(self, "Error", "Nama Kategori tidak boleh kosong!")
+            return
+
+        try:
+            self.kategori.update_data(nama_kategori, deskripsi, self.id_kategori)
+            self.accept()
+        except Exception as e:
+            QtWidgets.QMessageBox.warning(self, "Gagal Mengubah", f"Terjadi kesalahan: {e}")

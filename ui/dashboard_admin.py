@@ -183,14 +183,13 @@ class Ui_MainWindow(object):
 "}\n"
 "\n"
 "QHeaderView::section {\n"
-"    background-color: #F1F5F9;\n"
-"    color: #334155;\n"
+"    background-color: #18498B;\n"
+"    color: #FFFFFF;\n"
 "    font-weight: bold;\n"
 "    font-size: 12px;\n"
 "    padding: 9px 10px;\n"
 "    border: none;\n"
-"    border-bottom: 1px solid #CBD5E1;\n"
-"    border-right: 1px solid #E2E8F0;\n"
+"    border-right: 1px solid #2B5FA3;\n"
 "}\n"
 "")
         self.centralwidget = QtWidgets.QWidget(MainWindow)
@@ -706,13 +705,3 @@ class Ui_MainWindow(object):
         item = self.tableTransaksi.item(4, 4)
         item.setText(_translate("MainWindow", "Dikembalikan"))
         self.tableTransaksi.setSortingEnabled(__sortingEnabled)
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    MainWindow = QtWidgets.QMainWindow()
-    ui = Ui_MainWindow()
-    ui.setupUi(MainWindow)
-    MainWindow.show()
-    sys.exit(app.exec_())

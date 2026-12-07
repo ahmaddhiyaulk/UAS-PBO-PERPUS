@@ -1,101 +1,84 @@
+from datetime import date
 from PyQt5 import QtWidgets
 from ui.dashboard_admin import Ui_MainWindow as AdminUI
-from controller.kelola_buku import HalamanKelolaBuku
-from controller.kelola_anggota import HalamanKelolaAnggota
-from controller.kelola_kategori import HalamanKelolaKategori
-from controller.transaksi_pinjam_kembali import HalamanTransaksi
-from controller.denda_dan_laporan import HalamanDendaLaporan
+from controller.common import (
+    bind_admin_sidebar,
+    fill_table,
+    format_date_str,
+    format_number,
+    format_rupiah,
+    parse_date,
+)
 from model.Buku import Buku
 from model.User import User
 from model.Transaksi import Transaksi
 
 
 class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
-    def __init__(self, on_logout=None):
+    def __init__(self, on_logout=None, navigate=None, user_info=None):
         super().__init__()
         self.setupUi(self)
         self.on_logout = on_logout
+        self.navigate = navigate
+        self.user_info = user_info or {}
         self.buku = Buku()
         self.user = User()
         self.transaksi = Transaksi()
 
-        self.sub_window = None
+        bind_admin_sidebar(
+            self,
+            current_key="dashboard",
+            navigate=self.navigate,
+            on_logout=self.on_logout,
+            user_info=self.user_info,
+        )
+        self.btnRefresh.clicked.connect(self.tampil_ringkasan)
         self.tampil_ringkasan()
-
-        # Hubungkan tombol sidebar / menu jika tersedia di UI
-        self._connect_if_exists("btn_kelola_buku", self.buka_kelola_buku)
-        self._connect_if_exists("pushButton_buku", self.buka_kelola_buku)
-        self._connect_if_exists("btn_kelola_anggota", self.buka_kelola_anggota)
-        self._connect_if_exists("pushButton_anggota", self.buka_kelola_anggota)
-        self._connect_if_exists("btn_kelola_kategori", self.buka_kelola_kategori)
-        self._connect_if_exists("pushButton_kategori", self.buka_kelola_kategori)
-        self._connect_if_exists("btn_transaksi", self.buka_transaksi)
-        self._connect_if_exists("pushButton_transaksi", self.buka_transaksi)
-        self._connect_if_exists("btn_denda_laporan", self.buka_denda_laporan)
-        self._connect_if_exists("pushButton_laporan", self.buka_denda_laporan)
-        self._connect_if_exists("btn_logout", self.kembali)
-        self._connect_if_exists("pushButton_logout", self.kembali)
-
-    def _connect_if_exists(self, attr_name, slot):
-        widget = getattr(self, attr_name, None)
-        if widget is not None and hasattr(widget, "clicked"):
-            widget.clicked.connect(slot)
 
     def tampil_ringkasan(self):
         try:
             data_buku = self.buku.select_data_tabel()
-            data_user = self.user.select_data_tabel()
-            data_trx = self.transaksi.select_data_tabel()
-
-            if hasattr(self, "lbl_total_buku"):
-                self.lbl_total_buku.setText(str(len(data_buku)))
-            if hasattr(self, "lbl_total_anggota"):
-                self.lbl_total_anggota.setText(str(len(data_user)))
-            if hasattr(self, "lbl_total_transaksi"):
-                self.lbl_total_transaksi.setText(str(len(data_trx)))
-
-            if hasattr(self, "tableWidget"):
-                self.tableWidget.setColumnCount(7)
-                self.tableWidget.setHorizontalHeaderLabels(
-                    ["ID Transaksi", "ID Anggota", "ID Buku", "Tgl Pinjam", "Tgl Kembali", "Status", "Denda"]
-                )
-                self.tableWidget.setRowCount(0)
-                for row_data in data_trx:
-                    row = self.tableWidget.rowCount()
-                    self.tableWidget.insertRow(row)
-                    for col, val in enumerate(row_data):
-                        self.tableWidget.setItem(row, col, QtWidgets.QTableWidgetItem(str(val)))
+            data_anggota = self.user.select_anggota_lengkap()
+            data_detail = self.transaksi.select_detail_transaksi()
+            data_denda = self.transaksi.select_denda()
         except Exception:
-            pass
+            data_buku, data_anggota, data_detail, data_denda = [], [], [], []
 
-    def buka_kelola_buku(self):
-        self.sub_window = HalamanKelolaBuku()
-        self.sub_window.show()
-
-    def buka_kelola_anggota(self):
-        self.sub_window = HalamanKelolaAnggota()
-        self.sub_window.show()
-
-    def buka_kelola_kategori(self):
-        self.sub_window = HalamanKelolaKategori()
-        self.sub_window.show()
-
-    def buka_transaksi(self):
-        self.sub_window = HalamanTransaksi()
-        self.sub_window.show()
-
-    def buka_denda_laporan(self):
-        self.sub_window = HalamanDendaLaporan()
-        self.sub_window.show()
-
-    def kembali(self):
-        reply = QtWidgets.QMessageBox.question(
-            None,
-            "Konfirmasi",
-            "Yakin ingin logout?",
-            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+        today = date.today()
+        dipinjam_count = sum(1 for r in data_detail if r[10] is None)
+        denda_hari_ini = sum(
+            int(d[11] or 0)
+            for d in data_denda
+            if str(d[10]).lower() == "lunas" and parse_date(d[12]) == today
         )
-        if reply == QtWidgets.QMessageBox.Yes:
-            self.close()
-            if self.on_logout:
-                self.on_logout()
+        if denda_hari_ini == 0:
+            # Jika belum ada pembayaran tepat hari ini, tampilkan total denda lunas agar informatif atau Rp 0
+            denda_hari_ini = sum(
+                int(d[11] or 0)
+                for d in data_denda
+                if str(d[10]).lower() == "lunas" and parse_date(d[12]) == today
+            )
+
+        self.lblValBuku.setText(format_number(len(data_buku)))
+        self.lblValDipinjam.setText(format_number(dipinjam_count))
+        self.lblValAnggota.setText(format_number(len(data_anggota)))
+        self.lblValDenda.setText(format_rupiah(denda_hari_ini))
+
+        # tableTransaksi: ID Trx, Anggota, Judul Buku, Tanggal, Status
+        rows = []
+        for r in data_detail[:15]:
+            jt = parse_date(r[9])
+            if r[10] is not None:
+                status = "Dikembalikan"
+            elif jt and today > jt:
+                status = "Terlambat"
+            else:
+                status = "Dipinjam"
+            rows.append((
+                f"TRX-{int(r[1]):03d}",
+                r[4],
+                r[6],
+                format_date_str(r[8]),
+                status,
+            ))
+        fill_table(self.tableTransaksi, rows)
