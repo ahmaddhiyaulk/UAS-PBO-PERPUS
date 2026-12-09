@@ -317,12 +317,12 @@ class Ui_LoginAnggotaWindow(object):
 "QLabel#loginBrandSub { color: #BFDBFE; font-size: 13px; }\n"
 "QLabel#loginFootnote { color: #93C5FD; font-size: 11px; }\n"
 "QWidget#loginRightArea { background-color: #F4F6F9; }\n"
-"QFrame#loginCard { background-color: #FFFFFF; border: 1px solid #DCE2EA; border-radius: 6px; }\n"
-"QLabel#loginTitle { color: #1E293B; font-size: 22px; font-weight: bold; }\n"
-"QLabel#loginSubtitle { color: #64748B; font-size: 12px; }\n"
+"QFrame#loginCard { background-color: #FFFFFF; border: none; border-radius: 0px; }\n"
+"QLabel#loginTitle { color: #1E293B; font-size: 26px; font-weight: bold; }\n"
+"QLabel#loginSubtitle { color: #64748B; font-size: 13px; }\n"
 "QLabel#lblError { color: #B91C1C; font-size: 12px; }\n"
-"QLabel#loginHint { color: #64748B; font-size: 11px; }\n"
-"QPushButton#btnLogin { background-color: #18498B; color: #FFFFFF; border: none; border-radius: 4px; padding: 10px 16px; font-size: 13px; font-weight: bold; }\n"
+"QLabel#loginHint { color: #64748B; font-size: 12px; }\n"
+"QPushButton#btnLogin { background-color: #18498B; color: #FFFFFF; border: none; border-radius: 6px; padding: 12px 16px; font-size: 14px; font-weight: bold; }\n"
 "QPushButton#btnLogin:hover { background-color: #133B70; }\n"
 "")
         self.centralwidget = QtWidgets.QWidget(LoginAnggotaWindow)
@@ -424,15 +424,15 @@ class Ui_LoginAnggotaWindow(object):
         self.loginRightLayout.setContentsMargins(0, 0, 0, 0)
         self.loginRightLayout.setSpacing(0)
         self.loginRightLayout.setObjectName("loginRightLayout")
-        spacerItem2 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
-        self.loginRightLayout.addItem(spacerItem2)
         self.loginCard = QtWidgets.QFrame(self.centralwidget)
         self.loginCard.setMinimumSize(QtCore.QSize(400, 0))
         self.loginCard.setObjectName("loginCard")
         self.loginCardLayout = QtWidgets.QVBoxLayout(self.loginCard)
-        self.loginCardLayout.setContentsMargins(36, 36, 36, 36)
-        self.loginCardLayout.setSpacing(10)
+        self.loginCardLayout.setContentsMargins(120, 48, 120, 48)
+        self.loginCardLayout.setSpacing(14)
         self.loginCardLayout.setObjectName("loginCardLayout")
+        spacerItem2 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.loginCardLayout.addItem(spacerItem2)
         self.loginTitle = QtWidgets.QLabel(self.loginCard)
         self.loginTitle.setObjectName("loginTitle")
         self.loginCardLayout.addWidget(self.loginTitle)
@@ -498,9 +498,9 @@ class Ui_LoginAnggotaWindow(object):
         self.loginHint = QtWidgets.QLabel(self.loginCard)
         self.loginHint.setObjectName("loginHint")
         self.loginCardLayout.addWidget(self.loginHint)
+        spacerItem5 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.loginCardLayout.addItem(spacerItem5)
         self.loginRightLayout.addWidget(self.loginCard)
-        spacerItem5 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
-        self.loginRightLayout.addItem(spacerItem5)
         self.mainHorizontalLayout.addLayout(self.loginRightLayout)
         LoginAnggotaWindow.setCentralWidget(self.centralwidget)
 

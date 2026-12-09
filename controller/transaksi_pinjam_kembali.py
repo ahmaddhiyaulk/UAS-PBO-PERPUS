@@ -57,6 +57,24 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
 
         self.tampil_tabel()
 
+        if hasattr(self, "tabWidget"):
+            self.tabWidget.setUsesScrollButtons(False)
+            self.tabWidget.tabBar().setExpanding(False)
+            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
+            self.tabWidget.setStyleSheet(
+                self.tabWidget.styleSheet()
+                + "\nQTabBar::tab { padding: 10px 22px; min-width: 200px; }"
+            )
+
+        if hasattr(self, "tabWidget"):
+            self.tabWidget.setUsesScrollButtons(False)
+            self.tabWidget.tabBar().setExpanding(False)
+            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
+            self.tabWidget.setStyleSheet(
+                self.tabWidget.styleSheet()
+                + "\nQTabBar::tab { padding: 10px 22px; min-width: 200px; }"
+            )
+
     def tampil_tabel(self):
         try:
             self._pengaturan = self.transaksi.get_pengaturan()

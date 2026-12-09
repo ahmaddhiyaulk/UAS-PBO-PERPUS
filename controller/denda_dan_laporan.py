@@ -53,6 +53,15 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         self.tampil_tabel()
         self.tampilkan_laporan()
 
+        if hasattr(self, "tabWidget"):
+            self.tabWidget.setUsesScrollButtons(False)
+            self.tabWidget.tabBar().setExpanding(False)
+            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
+            self.tabWidget.setStyleSheet(
+                self.tabWidget.styleSheet()
+                + "\nQTabBar::tab { padding: 10px 22px; min-width: 170px; }"
+            )
+
     def tampil_tabel(self):
         try:
             self._denda_rows = self.transaksi.select_denda()
