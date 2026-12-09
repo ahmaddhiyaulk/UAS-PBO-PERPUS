@@ -350,7 +350,7 @@ class Ui_LoginAnggotaWindow(object):
         self.loginLogoLayout.setObjectName("loginLogoLayout")
         self.loginLogoLabel = QtWidgets.QLabel(self.loginLogoBox)
         self.loginLogoLabel.setText("")
-        self.loginLogoLabel.setPixmap(QtGui.QPixmap("ui\\../../../../Users/Nabila Revalina/OneDrive/Pictures/berkas/R.png"))
+        self.loginLogoLabel.setPixmap(QtGui.QPixmap("icons/Logo Polinema.png"))
         self.loginLogoLabel.setScaledContents(True)
         self.loginLogoLabel.setAlignment(QtCore.Qt.AlignCenter)
         self.loginLogoLabel.setWordWrap(False)

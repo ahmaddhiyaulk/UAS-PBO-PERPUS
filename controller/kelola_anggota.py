@@ -2,13 +2,21 @@ from datetime import date
 from PyQt5 import QtCore, QtWidgets
 from ui.kelola_anggota import Ui_KelolaAnggotaWindow as KelolaAnggotaUI
 from controller.dialog_admin import Dialog_tambah_anggota as TambahAnggotaUI
-from controller.common import bind_admin_sidebar, fill_table, format_number, paginate_rows, parse_date
+from controller.common import (
+    bind_admin_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
+    fill_table,
+    format_number,
+    paginate_rows,
+    parse_date,
+)
 from model.User import User
 from model.Transaksi import Transaksi
 
 
 class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
-    PAGE_SIZE = 8
+    ROW_HEIGHT = 38
 
     def __init__(self, on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -21,6 +29,7 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
         self._all_rows = []
         self._filtered_rows = []
         self._page = 1
+        self._page_size = calc_page_size(self.tableAnggota, self.ROW_HEIGHT, default_rows=8)
 
         bind_admin_sidebar(
             self,
@@ -29,6 +38,7 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tableAnggota, self._on_table_resized, row_height=self.ROW_HEIGHT)
 
         self.btnTambahAnggota.clicked.connect(self.buka_form_tambah)
         self.inputCariAnggota.textChanged.connect(self._apply_filter_reset)
@@ -37,6 +47,11 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
         self.btnNext.clicked.connect(self._next_page)
 
         self.tampil_tabel()
+
+    def _on_table_resized(self, new_size):
+        if new_size != self._page_size:
+            self._page_size = new_size
+            self._render_page()
 
     def tampil_tabel(self):
         try:
@@ -86,14 +101,14 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
 
     def _render_page(self):
         page_rows, self._page, total_pages, start, end = paginate_rows(
-            self._filtered_rows, self._page, self.PAGE_SIZE
+            self._filtered_rows, self._page, self._page_size
         )
         mapped = [
             (r["nim_nip"], r["nama"], r["prodi"], r["no_hp"], r["email"])
             for r in page_rows
         ]
         user_roles = [r["id_anggota"] for r in page_rows]
-        fill_table(self.tableAnggota, mapped, user_roles=user_roles)
+        fill_table(self.tableAnggota, mapped, user_roles=user_roles, row_height=self.ROW_HEIGHT)
 
         total = len(self._filtered_rows)
         if total == 0:

@@ -1,12 +1,42 @@
+import os
 from PyQt5 import QtWidgets
 from ui.dialog_tambah_anggota import Ui_DialogTambahAnggota as TambahAnggotaUI
 from ui.dialog_tambah_buku import Ui_DialogTambahBuku as TambahBukuUI
 from ui.dialog_ubah_buku import Ui_DialogUbahBuku as UbahBukuUI
 from ui.dialog_tambah_kategori import Ui_DialogTambahKategori as TambahKategoriUI
 from ui.dialog_ubah_kategori import Ui_DialogUbahKategori as UbahKategoriUI
+from controller.common import attach_password_toggle, save_cover_image, set_cover_preview
 from model.User import User
 from model.Buku import Buku
 from model.Kategori import Kategori
+
+
+def _bind_cover_picker(dialog, initial_sampul=None):
+    dialog._sampul_source = initial_sampul or ""
+    set_cover_preview(dialog.lblPreviewSampul, dialog._sampul_source, width=60, height=82, fallback_size=26)
+    if dialog._sampul_source:
+        dialog.inputSampul.setText(os.path.basename(dialog._sampul_source))
+
+    def pilih_sampul():
+        path, _ = QtWidgets.QFileDialog.getOpenFileName(
+            dialog,
+            "Pilih Gambar Sampul Buku",
+            "",
+            "Image Files (*.png *.jpg *.jpeg *.webp *.bmp)",
+        )
+        if not path:
+            return
+        dialog._sampul_source = path
+        dialog.inputSampul.setText(os.path.basename(path))
+        set_cover_preview(dialog.lblPreviewSampul, path, width=60, height=82, fallback_size=26)
+
+    def hapus_sampul():
+        dialog._sampul_source = ""
+        dialog.inputSampul.clear()
+        set_cover_preview(dialog.lblPreviewSampul, None, width=60, height=82, fallback_size=26)
+
+    dialog.btnPilihSampul.clicked.connect(pilih_sampul)
+    dialog.btnHapusSampul.clicked.connect(hapus_sampul)
 
 
 class Dialog_tambah_anggota(QtWidgets.QDialog, TambahAnggotaUI):
@@ -15,6 +45,7 @@ class Dialog_tambah_anggota(QtWidgets.QDialog, TambahAnggotaUI):
         self.setupUi(self)
         self.user = User()
 
+        attach_password_toggle(self.inputPassword)
         self._muat_prodi()
         self.btnSimpan.clicked.connect(self.tambah_data)
         self.btnBersihkan.clicked.connect(self.bersihkan_form)
@@ -77,6 +108,7 @@ class Dialog_tambah_buku(QtWidgets.QDialog, TambahBukuUI):
         self.inputKodeBuku.clear()
         self.inputKodeBuku.setPlaceholderText("Kosongkan untuk kode otomatis")
         self._muat_kategori()
+        _bind_cover_picker(self)
         self.btnSimpan.clicked.connect(self.tambah_data)
         self.btnBatal.clicked.connect(self.reject)
 
@@ -104,14 +136,15 @@ class Dialog_tambah_buku(QtWidgets.QDialog, TambahBukuUI):
             return
 
         try:
-            self.buku.insert_data(id_buku, judul, pengarang, penerbit, tahun, kategori, stok)
+            sampul_saved = save_cover_image(self._sampul_source) if self._sampul_source else None
+            self.buku.insert_data(id_buku, judul, pengarang, penerbit, tahun, kategori, stok, sampul=sampul_saved)
             self.accept()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Gagal Menyimpan", f"Terjadi kesalahan: {e}")
 
 
 class Dialog_ubah_buku(QtWidgets.QDialog, UbahBukuUI):
-    def __init__(self, id_buku, judul, pengarang, penerbit, tahun, kategori, stok):
+    def __init__(self, id_buku, judul, pengarang, penerbit, tahun, kategori, stok, sampul=None):
         super().__init__()
         self.setupUi(self)
         self.buku = Buku()
@@ -138,6 +171,7 @@ class Dialog_ubah_buku(QtWidgets.QDialog, UbahBukuUI):
         except (ValueError, TypeError):
             pass
 
+        _bind_cover_picker(self, initial_sampul=sampul)
         self.btnSimpanPerubahan.clicked.connect(self.ubah_data)
         self.btnBatal.clicked.connect(self.reject)
 
@@ -164,7 +198,8 @@ class Dialog_ubah_buku(QtWidgets.QDialog, UbahBukuUI):
             return
 
         try:
-            self.buku.update_data(judul, pengarang, penerbit, tahun, kategori, stok, self.id_buku)
+            sampul_saved = save_cover_image(self._sampul_source) if self._sampul_source else None
+            self.buku.update_data(judul, pengarang, penerbit, tahun, kategori, stok, self.id_buku, sampul=sampul_saved)
             self.accept()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Gagal Mengubah", f"Terjadi kesalahan: {e}")

@@ -67,6 +67,12 @@ class Ui_DialogCatatPengembalian(object):
 "    border: 1.5px solid #18498B;\n"
 "}\n"
 "\n"
+"QDateEdit#dateDikembalikan:read-only {\n"
+"    background-color: #F1F5F9;\n"
+"    color: #475569;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
 "QLineEdit#inputTotalDenda {\n"
 "    background-color: #FEF2F2;\n"
 "    border: 1px solid #FECACA;\n"
@@ -159,7 +165,9 @@ class Ui_DialogCatatPengembalian(object):
         self.lblTglKembali.setObjectName("lblTglKembali")
         self.groupTglKembali.addWidget(self.lblTglKembali)
         self.dateDikembalikan = QtWidgets.QDateEdit(DialogCatatPengembalian)
-        self.dateDikembalikan.setCalendarPopup(True)
+        self.dateDikembalikan.setCalendarPopup(False)
+        self.dateDikembalikan.setReadOnly(True)
+        self.dateDikembalikan.setButtonSymbols(QtWidgets.QAbstractSpinBox.NoButtons)
         self.dateDikembalikan.setObjectName("dateDikembalikan")
         self.groupTglKembali.addWidget(self.dateDikembalikan)
         self.verticalLayout.addLayout(self.groupTglKembali)
@@ -204,7 +212,7 @@ class Ui_DialogCatatPengembalian(object):
         _translate = QtCore.QCoreApplication.translate
         DialogCatatPengembalian.setWindowTitle(_translate("DialogCatatPengembalian", "Catat Pengembalian Buku"))
         self.dialogTitle.setText(_translate("DialogCatatPengembalian", "Catat Pengembalian Buku"))
-        self.dialogSubtitle.setText(_translate("DialogCatatPengembalian", "Periksa tanggal kembali, kondisi buku, dan nominal keterlambatan."))
+        self.dialogSubtitle.setText(_translate("DialogCatatPengembalian", "Tanggal kembali menyesuaikan hari pengembalian dan denda dihitung otomatis."))
         self.lblK1.setText(_translate("DialogCatatPengembalian", "Kode Transaksi:"))
         self.lblK1.setProperty("class", _translate("DialogCatatPengembalian", "metaKey"))
         self.lblValKodeTrx.setText(_translate("DialogCatatPengembalian", "TRX-2026-081"))
@@ -221,12 +229,12 @@ class Ui_DialogCatatPengembalian(object):
         self.lblK4.setProperty("class", _translate("DialogCatatPengembalian", "metaKey"))
         self.lblValJatuhTempo.setText(_translate("DialogCatatPengembalian", "02 Des 2026"))
         self.lblValJatuhTempo.setProperty("class", _translate("DialogCatatPengembalian", "metaVal"))
-        self.lblTglKembali.setText(_translate("DialogCatatPengembalian", "Tanggal Dikembalikan"))
+        self.lblTglKembali.setText(_translate("DialogCatatPengembalian", "Tanggal Dikembalikan (Otomatis Hari Ini)"))
         self.lblTglKembali.setProperty("class", _translate("DialogCatatPengembalian", "fieldLabel"))
         self.dateDikembalikan.setDisplayFormat(_translate("DialogCatatPengembalian", "dd MMM yyyy"))
-        self.lblDenda.setText(_translate("DialogCatatPengembalian", "Total Denda Keterlambatan (Otomatis)"))
+        self.lblDenda.setText(_translate("DialogCatatPengembalian", "Total Denda Keterlambatan (Rp 2.000/hari)"))
         self.lblDenda.setProperty("class", _translate("DialogCatatPengembalian", "fieldLabel"))
-        self.inputTotalDenda.setText(_translate("DialogCatatPengembalian", "Rp 3.000 (Terlambat 3 hari)"))
+        self.inputTotalDenda.setText(_translate("DialogCatatPengembalian", "Rp 6.000 (Terlambat 3 hari)"))
         self.btnBatal.setText(_translate("DialogCatatPengembalian", "Batal"))
         self.btnKonfirmasiKembali.setText(_translate("DialogCatatPengembalian", " Konfirmasi Pengembalian"))
 

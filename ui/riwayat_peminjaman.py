@@ -297,8 +297,8 @@ class Ui_RiwayatPeminjamanWindow(object):
 "    gridline-color: #E2E8F0;\n"
 "    color: #334155;\n"
 "    font-size: 13px;\n"
-"    selection-background-color: #DCE6F7;\n"
-"    selection-color: #0F172A;\n"
+"    selection-background-color: #EFF6FF;\n"
+"    selection-color: #1E293B;\n"
 "}\n"
 "\n"
 "QHeaderView::section {\n"
@@ -897,11 +897,10 @@ class Ui_RiwayatPeminjamanWindow(object):
         self.inputCari.setPlaceholderText(_translate("RiwayatPeminjamanWindow", "Cari judul / kode..."))
         self.comboStatus.setItemText(0, _translate("RiwayatPeminjamanWindow", "Semua Status"))
         self.comboStatus.setItemText(1, _translate("RiwayatPeminjamanWindow", "Menunggu"))
-        self.comboStatus.setItemText(2, _translate("RiwayatPeminjamanWindow", "Disetujui"))
-        self.comboStatus.setItemText(3, _translate("RiwayatPeminjamanWindow", "Dipinjam"))
-        self.comboStatus.setItemText(4, _translate("RiwayatPeminjamanWindow", "Dikembalikan"))
-        self.comboStatus.setItemText(5, _translate("RiwayatPeminjamanWindow", "Ditolak"))
-        self.comboStatus.setItemText(6, _translate("RiwayatPeminjamanWindow", "Terlambat"))
+        self.comboStatus.setItemText(2, _translate("RiwayatPeminjamanWindow", "Dipinjam"))
+        self.comboStatus.setItemText(3, _translate("RiwayatPeminjamanWindow", "Dikembalikan"))
+        self.comboStatus.setItemText(4, _translate("RiwayatPeminjamanWindow", "Ditolak"))
+        self.comboStatus.setItemText(5, _translate("RiwayatPeminjamanWindow", "Terlambat"))
         item = self.tableRiwayat.horizontalHeaderItem(0)
         item.setText(_translate("RiwayatPeminjamanWindow", "Kode"))
         item = self.tableRiwayat.horizontalHeaderItem(1)

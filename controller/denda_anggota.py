@@ -2,6 +2,8 @@ from PyQt5 import QtWidgets
 from ui.denda_anggota import Ui_DendaAnggotaWindow as DendaAnggotaUI
 from controller.common import (
     bind_anggota_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_rupiah,
@@ -11,7 +13,7 @@ from model.Transaksi import Transaksi
 
 
 class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
-    PAGE_SIZE = 7
+    ROW_HEIGHT = 38
 
     def __init__(self, username="", on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -24,6 +26,7 @@ class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
         self._all_rows = []
         self._filtered_rows = []
         self._page = 1
+        self._page_size = calc_page_size(self.tableDenda, self.ROW_HEIGHT, default_rows=8)
 
         bind_anggota_sidebar(
             self,
@@ -32,12 +35,18 @@ class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tableDenda, self._on_table_resized, row_height=self.ROW_HEIGHT)
 
         self.comboStatus.currentTextChanged.connect(self._apply_filter_reset)
         self.btnPrev.clicked.connect(self._prev_page)
         self.btnNext.clicked.connect(self._next_page)
 
         self.tampil_tabel()
+
+    def _on_table_resized(self, new_size):
+        if new_size != self._page_size:
+            self._page_size = new_size
+            self._render_page()
 
     def _nim(self):
         return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
@@ -76,7 +85,7 @@ class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
 
     def _render_page(self):
         page_rows, self._page, total_pages, start, end = paginate_rows(
-            self._filtered_rows, self._page, self.PAGE_SIZE
+            self._filtered_rows, self._page, self._page_size
         )
         # tableDenda cols: Kode, Judul Buku, Jatuh Tempo, Tgl Kembali, Terlambat, Denda, Status Bayar
         mapped = [
@@ -91,7 +100,7 @@ class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
             )
             for r in page_rows
         ]
-        fill_table(self.tableDenda, mapped)
+        fill_table(self.tableDenda, mapped, row_height=self.ROW_HEIGHT)
         total = len(self._filtered_rows)
         if total == 0:
             self.lblInfoHalaman.setText("Menampilkan 0 dari 0 data")

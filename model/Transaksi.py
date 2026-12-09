@@ -10,7 +10,22 @@ class Transaksi(BaseModel):
                     defaults[k] = int(v)
         except Exception:
             pass
+        # Pastikan tarif denda minimal Rp 2.000 per hari/buku sesuai ketentuan
+        if defaults.get("tarif_denda", 0) != 2000:
+            defaults["tarif_denda"] = 2000
         return defaults
+
+    def count_buku_dipinjam(self, nim):
+        row = self.fetch_one(
+            """
+            SELECT COUNT(*)
+            FROM detail_transaksi dt
+            JOIN transaksi t ON dt.id_transaksi = t.id_transaksi
+            WHERE t.nim = %s AND dt.tgl_kembali IS NULL
+            """,
+            (str(nim).strip(),),
+        )
+        return int(row[0]) if row else 0
 
     def select_pengajuan(self, nim=None):
         where = "WHERE p.nim = %s" if nim else ""
@@ -117,6 +132,18 @@ class Transaksi(BaseModel):
             (id_pengajuan,),
         )
         buku_ids = [r[0] for r in cursor.fetchall()]
+
+        maks_buku = pengaturan.get("maks_buku", 3)
+        aktif_count = self.count_buku_dipinjam(nim)
+        if aktif_count >= maks_buku:
+            raise ValueError(
+                f"Anggota ({nim}) sudah meminjam {aktif_count} buku (batas maksimal {maks_buku} buku) dan tidak dapat meminjam buku lagi."
+            )
+        if aktif_count + len(buku_ids) > maks_buku:
+            sisa = max(0, maks_buku - aktif_count)
+            raise ValueError(
+                f"Anggota ({nim}) sedang meminjam {aktif_count} buku. Sisa kuota hanya {sisa} buku (maksimal {maks_buku} buku)."
+            )
 
         cursor.execute(
             "UPDATE pengajuan SET status = 'Disetujui', id_admin = %s, tgl_diproses = NOW() WHERE id_pengajuan = %s",

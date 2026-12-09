@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_DialogTambahBuku(object):
     def setupUi(self, DialogTambahBuku):
         DialogTambahBuku.setObjectName("DialogTambahBuku")
-        DialogTambahBuku.resize(450, 495)
+        DialogTambahBuku.resize(470, 610)
         DialogTambahBuku.setModal(True)
         DialogTambahBuku.setStyleSheet("QDialog {\n"
 "    background-color: #FFFFFF;\n"
@@ -83,6 +83,40 @@ class Ui_DialogTambahBuku(object):
 "\n"
 "QPushButton#btnSimpan:hover {\n"
 "    background-color: #133B70;\n"
+"}\n"
+"\n"
+"QFrame#framePreviewSampul {\n"
+"    background-color: #EFF6FF;\n"
+"    border: 1px solid #DBEAFE;\n"
+"    border-radius: 6px;\n"
+"}\n"
+"\n"
+"QPushButton#btnPilihSampul {\n"
+"    background-color: #FFFFFF;\n"
+"    color: #18498B;\n"
+"    border: 1px solid #18498B;\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 12px;\n"
+"    font-size: 12px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QPushButton#btnPilihSampul:hover {\n"
+"    background-color: #EFF6FF;\n"
+"}\n"
+"\n"
+"QPushButton#btnHapusSampul {\n"
+"    background-color: #FFFFFF;\n"
+"    color: #B91C1C;\n"
+"    border: 1px solid #DC2626;\n"
+"    border-radius: 4px;\n"
+"    padding: 6px 10px;\n"
+"    font-size: 12px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"\n"
+"QPushButton#btnHapusSampul:hover {\n"
+"    background-color: #FEF2F2;\n"
 "}\n"
 "")
         self.verticalLayout = QtWidgets.QVBoxLayout(DialogTambahBuku)
@@ -185,6 +219,48 @@ class Ui_DialogTambahBuku(object):
         self.groupStok.addWidget(self.spinStok)
         self.rowTahunStok.addLayout(self.groupStok)
         self.verticalLayout.addLayout(self.rowTahunStok)
+        self.groupSampul = QtWidgets.QVBoxLayout()
+        self.groupSampul.setSpacing(6)
+        self.groupSampul.setObjectName("groupSampul")
+        self.lblSampul = QtWidgets.QLabel(DialogTambahBuku)
+        self.lblSampul.setObjectName("lblSampul")
+        self.groupSampul.addWidget(self.lblSampul)
+        self.rowSampul = QtWidgets.QHBoxLayout()
+        self.rowSampul.setSpacing(12)
+        self.rowSampul.setObjectName("rowSampul")
+        self.framePreviewSampul = QtWidgets.QFrame(DialogTambahBuku)
+        self.framePreviewSampul.setMinimumSize(QtCore.QSize(68, 90))
+        self.framePreviewSampul.setMaximumSize(QtCore.QSize(68, 90))
+        self.framePreviewSampul.setObjectName("framePreviewSampul")
+        self.previewSampulLayout = QtWidgets.QVBoxLayout(self.framePreviewSampul)
+        self.previewSampulLayout.setContentsMargins(4, 4, 4, 4)
+        self.lblPreviewSampul = QtWidgets.QLabel(self.framePreviewSampul)
+        self.lblPreviewSampul.setAlignment(QtCore.Qt.AlignCenter)
+        self.lblPreviewSampul.setObjectName("lblPreviewSampul")
+        self.previewSampulLayout.addWidget(self.lblPreviewSampul)
+        self.rowSampul.addWidget(self.framePreviewSampul)
+        self.sampulControlLayout = QtWidgets.QVBoxLayout()
+        self.sampulControlLayout.setSpacing(6)
+        self.inputSampul = QtWidgets.QLineEdit(DialogTambahBuku)
+        self.inputSampul.setReadOnly(True)
+        self.inputSampul.setObjectName("inputSampul")
+        self.sampulControlLayout.addWidget(self.inputSampul)
+        self.sampulBtnRow = QtWidgets.QHBoxLayout()
+        self.sampulBtnRow.setSpacing(8)
+        self.btnPilihSampul = QtWidgets.QPushButton(DialogTambahBuku)
+        self.btnPilihSampul.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.btnPilihSampul.setObjectName("btnPilihSampul")
+        self.sampulBtnRow.addWidget(self.btnPilihSampul)
+        self.btnHapusSampul = QtWidgets.QPushButton(DialogTambahBuku)
+        self.btnHapusSampul.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.btnHapusSampul.setObjectName("btnHapusSampul")
+        self.sampulBtnRow.addWidget(self.btnHapusSampul)
+        spacerSampul = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.sampulBtnRow.addItem(spacerSampul)
+        self.sampulControlLayout.addLayout(self.sampulBtnRow)
+        self.rowSampul.addLayout(self.sampulControlLayout)
+        self.groupSampul.addLayout(self.rowSampul)
+        self.verticalLayout.addLayout(self.groupSampul)
         spacerItem = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.verticalLayout.addItem(spacerItem)
         self.buttonRowLayout = QtWidgets.QHBoxLayout()
@@ -235,6 +311,11 @@ class Ui_DialogTambahBuku(object):
         self.lblTahun.setProperty("class", _translate("DialogTambahBuku", "fieldLabel"))
         self.lblStok.setText(_translate("DialogTambahBuku", "Stok"))
         self.lblStok.setProperty("class", _translate("DialogTambahBuku", "fieldLabel"))
+        self.lblSampul.setText(_translate("DialogTambahBuku", "Sampul Buku (Opsional)"))
+        self.lblSampul.setProperty("class", _translate("DialogTambahBuku", "fieldLabel"))
+        self.inputSampul.setPlaceholderText(_translate("DialogTambahBuku", "Belum ada file sampul dipilih"))
+        self.btnPilihSampul.setText(_translate("DialogTambahBuku", "Pilih Gambar..."))
+        self.btnHapusSampul.setText(_translate("DialogTambahBuku", "Hapus"))
         self.btnBatal.setText(_translate("DialogTambahBuku", "Batal"))
         self.btnSimpan.setText(_translate("DialogTambahBuku", " Simpan"))
 

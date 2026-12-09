@@ -16,9 +16,11 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
         self.transaksi = Transaksi()
         self.keranjang = []
         self._pengaturan = self.transaksi.get_pengaturan() if self._safe_pengaturan() else {"batas_hari": 7, "maks_buku": 3}
+        self._aktif_dipinjam = self._ambil_jumlah_dipinjam()
 
         if preselect_buku and int(preselect_buku[6] or 0) > 0:
-            self.keranjang.append(preselect_buku)
+            if self._aktif_dipinjam < self._max_kuota():
+                self.keranjang.append(preselect_buku)
 
         bind_anggota_sidebar(
             self,
@@ -45,6 +47,9 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
         self._render_keranjang()
         self.tampil_pengajuan()
 
+        if preselect_buku and self._aktif_dipinjam >= self._max_kuota():
+            QtCore.QTimer.singleShot(0, self._peringatkan_kuota_penuh)
+
     def _safe_pengaturan(self):
         try:
             self._pengaturan = self.transaksi.get_pengaturan()
@@ -58,20 +63,60 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
     def _max_kuota(self):
         return self._pengaturan.get("maks_buku", 3)
 
+    def _ambil_jumlah_dipinjam(self):
+        nim = self._nim()
+        if not nim:
+            return 0
+        try:
+            return self.transaksi.count_buku_dipinjam(nim)
+        except Exception:
+            return 0
+
+    def _sisa_kuota(self):
+        return max(0, self._max_kuota() - self._aktif_dipinjam)
+
+    def _peringatkan_kuota_penuh(self):
+        maks = self._max_kuota()
+        QtWidgets.QMessageBox.warning(
+            self,
+            "Batas Peminjaman Tercapai",
+            f"Anda sudah meminjam {self._aktif_dipinjam} buku (batas maksimal {maks} buku).\n"
+            "Anda sudah tidak dapat meminjam buku lagi sebelum mengembalikan buku yang sedang dipinjam.",
+        )
+
     def _update_jatuh_tempo(self):
         jt = self.dateAjuan.date().addDays(self.spinLama.value())
         self.dateJatuhTempo.setDate(jt)
 
     def _render_keranjang(self):
+        self._aktif_dipinjam = self._ambil_jumlah_dipinjam()
+        maks = self._max_kuota()
+        sisa = self._sisa_kuota()
         rows = []
         for idx, b in enumerate(self.keranjang, start=1):
             rows.append((idx, f"BK-{int(b[0]):03d}", b[1], b[2], b[6]))
         fill_table(self.tableKeranjang, rows)
-        self.lblKuota.setText(f"{len(self.keranjang)} / {self._max_kuota()} buku")
+        self.lblKuota.setText(f"{len(self.keranjang)} / {sisa} kuota tersedia (Dipinjam: {self._aktif_dipinjam}/{maks})")
+        if sisa == 0:
+            self.lblInfo.setText(
+                f"Anda sudah meminjam {self._aktif_dipinjam} buku (maksimal {maks} buku). Tidak dapat meminjam lagi."
+            )
+        else:
+            self.lblInfo.setText(f"Maksimal {maks} buku aktif dipinjam. Sisa kuota Anda: {sisa} buku.")
 
     def tambah_buku(self):
-        if len(self.keranjang) >= self._max_kuota():
-            QtWidgets.QMessageBox.warning(self, "Kuota Penuh", f"Maksimal {self._max_kuota()} buku dalam satu pengajuan.")
+        self._aktif_dipinjam = self._ambil_jumlah_dipinjam()
+        maks = self._max_kuota()
+        if self._aktif_dipinjam >= maks:
+            self._peringatkan_kuota_penuh()
+            return
+        if self._aktif_dipinjam + len(self.keranjang) >= maks:
+            sisa = self._sisa_kuota()
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Kuota Penuh",
+                f"Anda sedang meminjam {self._aktif_dipinjam} buku. Sisa kuota peminjaman Anda hanya {sisa} buku (maksimal {maks} buku).",
+            )
             return
         dialog = Dialog_pilih_buku()
         if dialog.exec_() == QtWidgets.QDialog.Accepted and dialog.selected_buku:
@@ -101,8 +146,16 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
         if row < 0 or row >= len(self.keranjang):
             QtWidgets.QMessageBox.warning(self, "Warning", "Pilih buku yang ingin dihapus!")
             return
-        self.keranjang.pop(row)
-        self._render_keranjang()
+        buku = self.keranjang[row]
+        reply = QtWidgets.QMessageBox.question(
+            self,
+            "Konfirmasi Hapus",
+            f"Yakin ingin menghapus buku '{buku[1]}' dari daftar pengajuan?",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+        )
+        if reply == QtWidgets.QMessageBox.Yes:
+            self.keranjang.pop(row)
+            self._render_keranjang()
 
     def reset_form(self):
         self.keranjang.clear()
@@ -112,8 +165,21 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
         self._render_keranjang()
 
     def simpan_pengajuan(self):
+        self._aktif_dipinjam = self._ambil_jumlah_dipinjam()
+        maks = self._max_kuota()
+        if self._aktif_dipinjam >= maks:
+            self._peringatkan_kuota_penuh()
+            return
         if not self.keranjang:
             QtWidgets.QMessageBox.warning(self, "Error", "Tambahkan minimal 1 buku terlebih dahulu!")
+            return
+        if self._aktif_dipinjam + len(self.keranjang) > maks:
+            sisa = self._sisa_kuota()
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Melebihi Batas Maksimal",
+                f"Anda sedang meminjam {self._aktif_dipinjam} buku, sehingga maksimal hanya dapat mengajukan {sisa} buku lagi.",
+            )
             return
         nim = self._nim()
         if not nim:

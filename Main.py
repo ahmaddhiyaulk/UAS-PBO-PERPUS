@@ -10,6 +10,7 @@ except ImportError:
 
 from PyQt5 import QtWidgets
 from ui.login import Ui_LoginAnggotaWindow as LoginUI
+from controller.common import attach_password_toggle
 from controller.dashboard_admin import HalamanAdmin
 from controller.kelola_buku import HalamanKelolaBuku
 from controller.kelola_kategori import HalamanKelolaKategori
@@ -30,6 +31,7 @@ class HalamanLogin(QtWidgets.QMainWindow, LoginUI):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
+        attach_password_toggle(self.inputPassword)
         self.lblError.setVisible(False)
         self.inputUsername.textChanged.connect(lambda: self.lblError.setVisible(False))
         self.inputPassword.textChanged.connect(lambda: self.lblError.setVisible(False))

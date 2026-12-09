@@ -3,6 +3,8 @@ from PyQt5 import QtWidgets
 from ui.dashboard_admin import Ui_MainWindow as AdminUI
 from controller.common import (
     bind_admin_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_number,
@@ -32,8 +34,17 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        self._all_rows = []
+        self._row_limit = max(15, calc_page_size(self.tableTransaksi, 38, default_rows=15))
+        bind_table_auto_page(self.tableTransaksi, self._on_table_resized, row_height=38)
         self.btnRefresh.clicked.connect(self.tampil_ringkasan)
         self.tampil_ringkasan()
+
+    def _on_table_resized(self, new_size):
+        new_limit = max(15, new_size)
+        if new_limit != self._row_limit:
+            self._row_limit = new_limit
+            self._render_table()
 
     def tampil_ringkasan(self):
         try:
@@ -66,7 +77,7 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
 
         # tableTransaksi: ID Trx, Anggota, Judul Buku, Tanggal, Status
         rows = []
-        for r in data_detail[:15]:
+        for r in data_detail:
             jt = parse_date(r[9])
             if r[10] is not None:
                 status = "Dikembalikan"
@@ -81,4 +92,8 @@ class HalamanAdmin(QtWidgets.QMainWindow, AdminUI):
                 format_date_str(r[8]),
                 status,
             ))
-        fill_table(self.tableTransaksi, rows)
+        self._all_rows = rows
+        self._render_table()
+
+    def _render_table(self):
+        fill_table(self.tableTransaksi, self._all_rows[:self._row_limit])

@@ -3,6 +3,8 @@ from PyQt5 import QtCore, QtWidgets
 from ui.riwayat_peminjaman import Ui_RiwayatPeminjamanWindow as RiwayatUI
 from controller.common import (
     bind_anggota_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_number,
@@ -14,7 +16,7 @@ from model.Transaksi import Transaksi
 
 
 class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
-    PAGE_SIZE = 7
+    ROW_HEIGHT = 38
 
     def __init__(self, username="", on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -27,6 +29,7 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
         self._all_items = []
         self._filtered_items = []
         self._page = 1
+        self._page_size = calc_page_size(self.tableRiwayat, self.ROW_HEIGHT, default_rows=8)
 
         bind_anggota_sidebar(
             self,
@@ -35,6 +38,7 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tableRiwayat, self._on_table_resized, row_height=self.ROW_HEIGHT)
 
         self.inputCari.textChanged.connect(self._apply_filter_reset)
         self.comboStatus.currentTextChanged.connect(self._apply_filter_reset)
@@ -45,15 +49,22 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
 
         self.tampil_tabel()
 
+    def _on_table_resized(self, new_size):
+        if new_size != self._page_size:
+            self._page_size = new_size
+            self._render_page()
+
     def _nim(self):
         return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
 
     def tampil_tabel(self):
         nim = self._nim()
         try:
+            tarif = self.transaksi.get_pengaturan().get("tarif_denda", 2000)
             detail_rows = self.transaksi.select_detail_transaksi(nim)
             pengajuan_rows = self.transaksi.select_pengajuan(nim)
         except Exception:
+            tarif = 2000
             detail_rows, pengajuan_rows = [], []
 
         today = date.today()
@@ -80,10 +91,13 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
             jt = parse_date(r[9])
             if r[10] is not None:
                 st = "Dikembalikan"
+                denda_val = r[13] or 0
             elif jt and today > jt:
                 st = "Terlambat"
+                denda_val = (today - jt).days * tarif
             else:
                 st = "Dipinjam"
+                denda_val = 0
             items.append({
                 "kind": "transaksi",
                 "id": r[1],
@@ -94,7 +108,7 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
                 "jatuh_tempo": format_date_str(r[9]),
                 "tgl_kembali": format_date_str(r[10]),
                 "status": st,
-                "denda": r[13] or 0,
+                "denda": denda_val,
                 "catatan": "-",
             })
 
@@ -134,7 +148,7 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
 
     def _render_page(self):
         page_rows, self._page, total_pages, start, end = paginate_rows(
-            self._filtered_items, self._page, self.PAGE_SIZE
+            self._filtered_items, self._page, self._page_size
         )
         mapped = [
             (
@@ -148,7 +162,7 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
             )
             for it in page_rows
         ]
-        fill_table(self.tableRiwayat, mapped, user_roles=page_rows)
+        fill_table(self.tableRiwayat, mapped, user_roles=page_rows, row_height=self.ROW_HEIGHT)
         total = len(self._filtered_items)
         if total == 0:
             self.lblInfoHalaman.setText("Menampilkan 0 dari 0 data")

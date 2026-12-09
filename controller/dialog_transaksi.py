@@ -1,3 +1,4 @@
+from datetime import date
 from PyQt5 import QtCore, QtWidgets
 from ui.dialog_catat_pengembalian import Ui_DialogCatatPengembalian as CatatPengembalianUI
 from ui.dialog_catat_pembayaran_denda import Ui_DialogCatatPembayaranDenda as CatatPembayaranDendaUI
@@ -5,7 +6,7 @@ from ui.dialog_detail_buku import Ui_DialogDetailBuku as DetailBukuUI
 from ui.dialog_pilih_buku import Ui_DialogPilihBuku as PilihBukuUI
 from model.Transaksi import Transaksi
 from model.Buku import Buku
-from controller.common import format_rupiah, parse_date
+from controller.common import format_rupiah, parse_date, set_cover_preview
 
 
 class Dialog_catat_pengembalian(QtWidgets.QDialog, CatatPengembalianUI):
@@ -25,15 +26,18 @@ class Dialog_catat_pengembalian(QtWidgets.QDialog, CatatPengembalianUI):
         self.lblValBuku.setText(str(judul or "-"))
         self.lblValJatuhTempo.setText(str(jatuh_tempo or "-"))
 
+        # Tanggal pengembalian otomatis mengikuti hari ini dan tidak perlu diubah manual
         self.dateDikembalikan.setDate(QtCore.QDate.currentDate())
-        self.dateDikembalikan.dateChanged.connect(self._hitung_denda)
+        self.dateDikembalikan.setReadOnly(True)
+        self.dateDikembalikan.setCalendarPopup(False)
+        self.dateDikembalikan.setButtonSymbols(QtWidgets.QAbstractSpinBox.NoButtons)
         self._hitung_denda()
 
         self.btnKonfirmasiKembali.clicked.connect(self.simpan_pengembalian)
         self.btnBatal.clicked.connect(self.reject)
 
     def _hitung_denda(self):
-        tgl_kembali = self.dateDikembalikan.date().toPyDate()
+        tgl_kembali = date.today()
         terlambat = 0
         if self.jatuh_tempo_date and tgl_kembali > self.jatuh_tempo_date:
             terlambat = (tgl_kembali - self.jatuh_tempo_date).days
@@ -48,7 +52,7 @@ class Dialog_catat_pengembalian(QtWidgets.QDialog, CatatPengembalianUI):
         if not self.id_detail:
             QtWidgets.QMessageBox.warning(self, "Error", "Detail transaksi tidak valid!")
             return
-        tgl_kembali = self.dateDikembalikan.date().toString("yyyy-MM-dd")
+        tgl_kembali = date.today().strftime("%Y-%m-%d")
         try:
             self.transaksi.catat_pengembalian(
                 self.id_detail,
@@ -113,7 +117,7 @@ class Dialog_detail_buku(QtWidgets.QDialog, DetailBukuUI):
         self.ajukan_clicked = False
 
         if data_buku:
-            # data_buku: (id_buku, judul, pengarang, penerbit, tahun_terbit, nama_kategori, stok, ...)
+            # data_buku: (id_buku, judul, pengarang, penerbit, tahun_terbit, nama_kategori, stok, id_kategori, keterangan, tgl_ditambahkan, sampul)
             id_buku = int(data_buku[0])
             judul = str(data_buku[1])
             pengarang = str(data_buku[2])
@@ -122,6 +126,9 @@ class Dialog_detail_buku(QtWidgets.QDialog, DetailBukuUI):
             kategori = str(data_buku[5] or "-")
             stok = int(data_buku[6] or 0)
             ket = data_buku[8] if len(data_buku) > 8 and data_buku[8] else None
+            sampul = data_buku[10] if len(data_buku) > 10 else None
+
+            set_cover_preview(self.lblCover, sampul, width=120, height=170, fallback_size=56)
 
             self.inputKode.setText(f"BK-{id_buku:03d}")
             self.inputJudul.setText(judul)
@@ -132,11 +139,14 @@ class Dialog_detail_buku(QtWidgets.QDialog, DetailBukuUI):
             self.inputStok.setText(f"{stok} eksemplar")
             if stok <= 0:
                 self.lblStatus.setText("● Habis")
+                self.lblStatus.setStyleSheet("color: #B91C1C; font-weight: bold;")
                 self.btnSimpan.setEnabled(False)
             elif stok <= 3:
                 self.lblStatus.setText("● Terbatas")
+                self.lblStatus.setStyleSheet("color: #B45309; font-weight: bold;")
             else:
                 self.lblStatus.setText("● Tersedia")
+                self.lblStatus.setStyleSheet("color: #15803D; font-weight: bold;")
             self.textDeskripsi.setPlainText(
                 ket or f"{judul} oleh {pengarang} ({penerbit}, {tahun}) - Kategori {kategori}."
             )

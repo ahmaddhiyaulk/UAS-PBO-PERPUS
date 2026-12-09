@@ -297,8 +297,8 @@ class Ui_DashboardAnggotaWindow(object):
 "    gridline-color: #E2E8F0;\n"
 "    color: #334155;\n"
 "    font-size: 13px;\n"
-"    selection-background-color: #DCE6F7;\n"
-"    selection-color: #0F172A;\n"
+"    selection-background-color: #EFF6FF;\n"
+"    selection-color: #1E293B;\n"
 "}\n"
 "\n"
 "QHeaderView::section {\n"
@@ -311,7 +311,7 @@ class Ui_DashboardAnggotaWindow(object):
 "    border-right: 1px solid #2B5FA3;\n"
 "}\n"
 "\n"
-"QHeaderView::section { background-color: #F1F5F9; color: #334155; border: none; border-bottom: 1px solid #CBD5E1; border-right: 1px solid #E2E8F0; }\n"
+"\n"
 "")
         self.centralwidget = QtWidgets.QWidget(DashboardAnggotaWindow)
         self.centralwidget.setObjectName("centralwidget")
@@ -836,3 +836,13 @@ class Ui_DashboardAnggotaWindow(object):
         item = self.tablePeminjaman.item(4, 4)
         item.setText(_translate("DashboardAnggotaWindow", "Terlambat"))
         self.tablePeminjaman.setSortingEnabled(__sortingEnabled)
+
+
+if __name__ == "__main__":
+    import sys
+    app = QtWidgets.QApplication(sys.argv)
+    DashboardAnggotaWindow = QtWidgets.QMainWindow()
+    ui = Ui_DashboardAnggotaWindow()
+    ui.setupUi(DashboardAnggotaWindow)
+    DashboardAnggotaWindow.show()
+    sys.exit(app.exec_())

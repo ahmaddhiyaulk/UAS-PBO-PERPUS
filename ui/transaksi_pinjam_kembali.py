@@ -235,8 +235,8 @@ class Ui_TransaksiPinjamKembaliWindow(object):
 "    gridline-color: #E2E8F0;\n"
 "    color: #334155;\n"
 "    font-size: 13px;\n"
-"    selection-background-color: #DCE6F7;\n"
-"    selection-color: #0F172A;\n"
+"    selection-background-color: #EFF6FF;\n"
+"    selection-color: #1E293B;\n"
 "}\n"
 "\n"
 "QHeaderView::section {\n"
@@ -350,7 +350,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         self.logoBoxLayout.setContentsMargins(6, 6, 6, 6)
         self.logoBoxLayout.setObjectName("logoBoxLayout")
         self.logoIconLabel = QtWidgets.QLabel(self.logoBox)
-        self.logoIconLabel.setPixmap(QtGui.QPixmap("icons/logo_book.svg"))
+        self.logoIconLabel.setPixmap(QtGui.QPixmap("icons/Logo Polinema.png"))
         self.logoIconLabel.setScaledContents(True)
         self.logoIconLabel.setAlignment(QtCore.Qt.AlignCenter)
         self.logoIconLabel.setObjectName("logoIconLabel")
@@ -580,7 +580,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         self.tablePengajuan.setAlternatingRowColors(True)
         self.tablePengajuan.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tablePengajuan.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
-        self.tablePengajuan.setShowGrid(False)
+        self.tablePengajuan.setShowGrid(True)
         self.tablePengajuan.setRowCount(5)
         self.tablePengajuan.setColumnCount(7)
         self.tablePengajuan.setObjectName("tablePengajuan")
@@ -750,7 +750,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         self.tablePeminjamanAktif.setAlternatingRowColors(True)
         self.tablePeminjamanAktif.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tablePeminjamanAktif.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
-        self.tablePeminjamanAktif.setShowGrid(False)
+        self.tablePeminjamanAktif.setShowGrid(True)
         self.tablePeminjamanAktif.setRowCount(5)
         self.tablePeminjamanAktif.setColumnCount(7)
         self.tablePeminjamanAktif.setObjectName("tablePeminjamanAktif")
@@ -1077,7 +1077,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         item = self.tablePeminjamanAktif.item(0, 4)
         item.setText(_translate("TransaksiPinjamKembaliWindow", "02 Des 2026"))
         item = self.tablePeminjamanAktif.item(0, 5)
-        item.setText(_translate("TransaksiPinjamKembaliWindow", "Rp 3.000 (3 hari)"))
+        item.setText(_translate("TransaksiPinjamKembaliWindow", "Rp 6.000 (3 hari)"))
         item = self.tablePeminjamanAktif.item(0, 6)
         item.setText(_translate("TransaksiPinjamKembaliWindow", "Terlambat"))
         item = self.tablePeminjamanAktif.item(1, 0)
@@ -1091,7 +1091,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         item = self.tablePeminjamanAktif.item(1, 4)
         item.setText(_translate("TransaksiPinjamKembaliWindow", "04 Des 2026"))
         item = self.tablePeminjamanAktif.item(1, 5)
-        item.setText(_translate("TransaksiPinjamKembaliWindow", "Rp 1.000 (1 hari)"))
+        item.setText(_translate("TransaksiPinjamKembaliWindow", "Rp 2.000 (1 hari)"))
         item = self.tablePeminjamanAktif.item(1, 6)
         item.setText(_translate("TransaksiPinjamKembaliWindow", "Terlambat"))
         item = self.tablePeminjamanAktif.item(2, 0)

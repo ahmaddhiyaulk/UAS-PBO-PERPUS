@@ -4,6 +4,8 @@ from ui.denda_dan_laporan import Ui_DendaDanLaporanWindow as DendaLaporanUI
 from controller.dialog_transaksi import Dialog_catat_pembayaran_denda
 from controller.common import (
     bind_admin_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_number,
@@ -17,7 +19,7 @@ from model.User import User
 
 
 class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
-    PAGE_SIZE = 5
+    ROW_HEIGHT = 38
 
     def __init__(self, on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -32,6 +34,7 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         self._denda_rows = []
         self._denda_filtered = []
         self._page_denda = 1
+        self._page_size_denda = calc_page_size(self.tableDenda, self.ROW_HEIGHT, default_rows=8)
 
         bind_admin_sidebar(
             self,
@@ -40,6 +43,7 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tableDenda, self._on_denda_resized, row_height=self.ROW_HEIGHT)
 
         self.btnCatatPembayaran.clicked.connect(self.buka_bayar_denda)
         self.inputCariDenda.textChanged.connect(self._filter_denda_reset)
@@ -53,14 +57,19 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         self.tampil_tabel()
         self.tampilkan_laporan()
 
-        if hasattr(self, "tabWidget"):
-            self.tabWidget.setUsesScrollButtons(False)
-            self.tabWidget.tabBar().setExpanding(False)
-            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
-            self.tabWidget.setStyleSheet(
-                self.tabWidget.styleSheet()
-                + "\nQTabBar::tab { padding: 10px 22px; min-width: 170px; }"
+        if hasattr(self, "tabDendaLaporan"):
+            self.tabDendaLaporan.setUsesScrollButtons(False)
+            self.tabDendaLaporan.tabBar().setExpanding(False)
+            self.tabDendaLaporan.tabBar().setElideMode(QtCore.Qt.ElideNone)
+            self.tabDendaLaporan.setStyleSheet(
+                self.tabDendaLaporan.styleSheet()
+                + "\nQTabBar::tab { padding: 10px 22px; min-width: 190px; }"
             )
+
+    def _on_denda_resized(self, new_size):
+        if new_size != self._page_size_denda:
+            self._page_size_denda = new_size
+            self._render_denda()
 
     def tampil_tabel(self):
         try:
@@ -111,27 +120,32 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
 
     def _render_denda(self):
         page_rows, self._page_denda, total_pages, start, end = paginate_rows(
-            self._denda_filtered, self._page_denda, self.PAGE_SIZE
+            self._denda_filtered, self._page_denda, self._page_size_denda
         )
+        headers = ["Kode Denda", "Kode Transaksi", "Anggota", "NIM", "Keterlambatan", "Nominal Denda", "Tgl Bayar", "Status Bayar"]
+        self.tableDenda.setColumnCount(len(headers))
+        self.tableDenda.setHorizontalHeaderLabels(headers)
+
         mapped = []
         for r in page_rows:
             tgl_bayar = format_date_str(r[12]) if str(r[10]).lower() == "lunas" and r[12] else "-"
             mapped.append((
                 f"DND-{int(r[0]):03d}",
                 f"TRX-{int(r[2]):03d}",
-                f"{r[4]} ({r[3]})",
+                r[4],
+                r[3],
                 f"{r[8]} Hari",
                 format_rupiah(r[9]),
                 tgl_bayar,
                 r[10],
             ))
 
-        fill_table(self.tableDenda, mapped, user_roles=page_rows)
+        fill_table(self.tableDenda, mapped, user_roles=page_rows, row_height=self.ROW_HEIGHT)
         total = len(self._denda_filtered)
         if total == 0:
             self.lblInfoDenda.setText("Menampilkan 0 dari 0 data denda")
         else:
-            self.lblInfoDenda.setText(f"Menampilkan {start}-{end} dari {total} data denda")
+            self.lblInfoDenda.setText(f"Menampilkan {start}-{end} dari {total} data denda (Hal {self._page_denda}/{total_pages})")
         self.btnPrevDenda.setEnabled(self._page_denda > 1)
         self.btnNextDenda.setEnabled(self._page_denda < total_pages)
 
@@ -160,7 +174,7 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
             id_denda=r[0],
             kode_denda=self.tableDenda.item(row, 0).text(),
             kode_trx=self.tableDenda.item(row, 1).text(),
-            anggota=self.tableDenda.item(row, 2).text(),
+            anggota=f"{r[4]} ({r[3]})",
             nominal=r[9],
             hari_terlambat=r[8],
             id_admin=self.user_info.get("id_admin", 1),
@@ -187,7 +201,7 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
                 for u in self.user.select_anggota_lengkap():
                     rows.append((u["nim_nip"], u["nama"], u["prodi"], u["no_hp"], u["email"], format_date_str(u["tgl_daftar"])))
             elif jenis == "Denda":
-                headers = ["Kode Denda", "Kode Transaksi", "Anggota", "Keterlambatan", "Nominal", "Status Bayar"]
+                headers = ["Kode Denda", "Kode Transaksi", "Anggota", "NIM", "Keterlambatan", "Nominal", "Status Bayar"]
                 for d in self.transaksi.select_denda():
                     tgl_cek = parse_date(d[7] or d[6])
                     if tgl_cek and (tgl_cek < d_dari or tgl_cek > d_sampai):
@@ -195,13 +209,14 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
                     rows.append((
                         f"DND-{int(d[0]):03d}",
                         f"TRX-{int(d[2]):03d}",
-                        f"{d[4]} ({d[3]})",
+                        d[4],
+                        d[3],
                         f"{d[8]} Hari",
                         format_rupiah(d[9]),
                         d[10],
                     ))
             else:
-                headers = ["Kode Transaksi", "Anggota", "Judul Buku", "Tgl Pinjam", "Jatuh Tempo", "Tgl Kembali"]
+                headers = ["Kode Transaksi", "Anggota", "NIM", "Judul Buku", "Tgl Pinjam", "Jatuh Tempo", "Tgl Kembali"]
                 for r in self.transaksi.select_detail_transaksi():
                     if jenis == "Peminjaman" and r[10] is not None:
                         continue
@@ -212,7 +227,8 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
                         continue
                     rows.append((
                         f"TRX-{int(r[1]):03d}",
-                        f"{r[4]} ({r[3]})",
+                        r[4],
+                        r[3],
                         r[6],
                         format_date_str(r[8]),
                         format_date_str(r[9]),
@@ -224,7 +240,7 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         if headers:
             self.tableLaporan.setColumnCount(len(headers))
             self.tableLaporan.setHorizontalHeaderLabels(headers)
-        fill_table(self.tableLaporan, rows)
+        fill_table(self.tableLaporan, rows, row_height=self.ROW_HEIGHT)
         self.lblRingkasanLaporan.setText(
             f"Laporan: {jenis} • Periode {d_dari.strftime('%d %b %Y')} s/d {d_sampai.strftime('%d %b %Y')} • Total: {len(rows)} data"
         )

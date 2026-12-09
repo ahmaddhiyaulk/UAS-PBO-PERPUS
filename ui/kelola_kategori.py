@@ -226,8 +226,8 @@ class Ui_KelolaKategoriWindow(object):
 "    gridline-color: #E2E8F0;\n"
 "    color: #334155;\n"
 "    font-size: 13px;\n"
-"    selection-background-color: #DCE6F7;\n"
-"    selection-color: #0F172A;\n"
+"    selection-background-color: #EFF6FF;\n"
+"    selection-color: #1E293B;\n"
 "}\n"
 "\n"
 "QHeaderView::section {\n"
@@ -316,7 +316,7 @@ class Ui_KelolaKategoriWindow(object):
         self.logoBoxLayout.setContentsMargins(6, 6, 6, 6)
         self.logoBoxLayout.setObjectName("logoBoxLayout")
         self.logoIconLabel = QtWidgets.QLabel(self.logoBox)
-        self.logoIconLabel.setPixmap(QtGui.QPixmap("icons/logo_book.svg"))
+        self.logoIconLabel.setPixmap(QtGui.QPixmap("icons/Logo Polinema.png"))
         self.logoIconLabel.setScaledContents(True)
         self.logoIconLabel.setAlignment(QtCore.Qt.AlignCenter)
         self.logoIconLabel.setObjectName("logoIconLabel")
@@ -525,7 +525,7 @@ class Ui_KelolaKategoriWindow(object):
         self.tableKategori.setAlternatingRowColors(True)
         self.tableKategori.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tableKategori.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
-        self.tableKategori.setShowGrid(False)
+        self.tableKategori.setShowGrid(True)
         self.tableKategori.setRowCount(7)
         self.tableKategori.setColumnCount(4)
         self.tableKategori.setObjectName("tableKategori")

@@ -1,12 +1,19 @@
 from PyQt5 import QtCore, QtWidgets
 from ui.katalog_buku import Ui_KatalogBukuWindow as KatalogBukuUI
 from controller.dialog_transaksi import Dialog_detail_buku
-from controller.common import bind_anggota_sidebar, fill_table, paginate_rows
+from controller.common import (
+    bind_anggota_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
+    fill_table,
+    paginate_rows,
+)
 from model.Buku import Buku
+from model.Transaksi import Transaksi
 
 
 class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
-    PAGE_SIZE = 9
+    ROW_HEIGHT = 58
 
     def __init__(self, username="", on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -16,9 +23,11 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
         self.navigate = navigate
         self.user_info = user_info or {}
         self.buku = Buku()
+        self.transaksi = Transaksi()
         self._all_rows = []
         self._filtered_rows = []
         self._page = 1
+        self._page_size = calc_page_size(self.tableBuku, self.ROW_HEIGHT, default_rows=8)
 
         bind_anggota_sidebar(
             self,
@@ -27,6 +36,7 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tableBuku, self._on_table_resized, row_height=self.ROW_HEIGHT)
 
         self.inputCari.textChanged.connect(self._apply_filter_reset)
         self.comboKategori.currentTextChanged.connect(self._apply_filter_reset)
@@ -37,6 +47,33 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
         self.btnNext.clicked.connect(self._next_page)
 
         self.tampil_tabel()
+
+    def _on_table_resized(self, new_size):
+        if new_size != self._page_size:
+            self._page_size = new_size
+            self._render_page()
+
+    def _nim(self):
+        return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
+
+    def _cek_kuota_tersedia(self):
+        nim = self._nim()
+        if not nim:
+            return True
+        try:
+            maks_buku = self.transaksi.get_pengaturan().get("maks_buku", 3)
+            aktif = self.transaksi.count_buku_dipinjam(nim)
+            if aktif >= maks_buku:
+                QtWidgets.QMessageBox.warning(
+                    self,
+                    "Batas Peminjaman Tercapai",
+                    f"Anda sudah meminjam {aktif} buku (batas maksimal {maks_buku} buku).\n"
+                    "Anda sudah tidak dapat meminjam buku lagi sebelum mengembalikan buku yang sedang dipinjam.",
+                )
+                return False
+        except Exception:
+            pass
+        return True
 
     def _muat_opsi_kategori(self):
         current = self.comboKategori.currentText()
@@ -95,15 +132,24 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
 
     def _render_page(self):
         page_rows, self._page, total_pages, start, end = paginate_rows(
-            self._filtered_rows, self._page, self.PAGE_SIZE
+            self._filtered_rows, self._page, self._page_size
         )
+        # tableBuku cols: Sampul, Kode, Judul Buku, Pengarang, Kategori, Penerbit, Tahun, Stok, Status
         mapped = []
         for r in page_rows:
             stok = int(r[6] or 0)
             status = "Habis" if stok <= 0 else ("Terbatas" if stok <= 3 else "Tersedia")
-            mapped.append((f"BK-{int(r[0]):03d}", r[1], r[2], r[5], r[3] or "-", r[4] or "-", stok, status))
+            mapped.append(("", f"BK-{int(r[0]):03d}", r[1], r[2], r[5], r[3] or "-", r[4] or "-", stok, status))
 
-        fill_table(self.tableBuku, mapped, user_roles=page_rows)
+        cover_values = [r[10] if len(r) > 10 else None for r in page_rows]
+        fill_table(
+            self.tableBuku,
+            mapped,
+            user_roles=page_rows,
+            row_height=self.ROW_HEIGHT,
+            cover_col=0,
+            cover_values=cover_values,
+        )
         total = len(self._filtered_rows)
         if total == 0:
             self.lblInfoHalaman.setText("Menampilkan 0 dari 0 data")
@@ -134,6 +180,8 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
             return
         dialog = Dialog_detail_buku(book, allow_pinjam=True)
         if dialog.exec_() == QtWidgets.QDialog.Accepted and dialog.ajukan_clicked:
+            if not self._cek_kuota_tersedia():
+                return
             if self.navigate:
                 self.navigate("ajukan", preselect_buku=book)
 
@@ -144,6 +192,8 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
             return
         if int(book[6] or 0) <= 0:
             QtWidgets.QMessageBox.warning(self, "Stok Habis", "Stok buku sedang kosong.")
+            return
+        if not self._cek_kuota_tersedia():
             return
         if self.navigate:
             self.navigate("ajukan", preselect_buku=book)

@@ -297,8 +297,8 @@ class Ui_DendaAnggotaWindow(object):
 "    gridline-color: #E2E8F0;\n"
 "    color: #334155;\n"
 "    font-size: 13px;\n"
-"    selection-background-color: #DCE6F7;\n"
-"    selection-color: #0F172A;\n"
+"    selection-background-color: #EFF6FF;\n"
+"    selection-color: #1E293B;\n"
 "}\n"
 "\n"
 "QHeaderView::section {\n"
@@ -703,7 +703,7 @@ class Ui_DendaAnggotaWindow(object):
         self.lblDescLunas.setText(_translate("DendaAnggotaWindow", "Denda lunas"))
         self.lblDescLunas.setProperty("class", _translate("DendaAnggotaWindow", "statDesc"))
         self.badgeLunas.setProperty("class", _translate("DendaAnggotaWindow", "iconBadge"))
-        self.lblInfoBox.setText(_translate("DendaAnggotaWindow", "Denda dihitung Rp 1.000 per hari per buku untuk setiap keterlambatan pengembalian. Pembayaran dicatat oleh petugas perpustakaan."))
+        self.lblInfoBox.setText(_translate("DendaAnggotaWindow", "Denda dihitung Rp 2.000 per hari per buku untuk setiap keterlambatan pengembalian. Pembayaran dicatat oleh petugas perpustakaan."))
         self.cardTitle.setText(_translate("DendaAnggotaWindow", "Rincian Denda"))
         self.comboStatus.setItemText(0, _translate("DendaAnggotaWindow", "Semua Status"))
         self.comboStatus.setItemText(1, _translate("DendaAnggotaWindow", "Belum Dibayar"))

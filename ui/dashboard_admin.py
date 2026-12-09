@@ -219,7 +219,7 @@ class Ui_MainWindow(object):
         self.logoBoxLayout.setObjectName("logoBoxLayout")
         self.logoIconLabel = QtWidgets.QLabel(self.logoBox)
         self.logoIconLabel.setText("")
-        self.logoIconLabel.setPixmap(QtGui.QPixmap("../Logo Polinema.png"))
+        self.logoIconLabel.setPixmap(QtGui.QPixmap("icons/Logo Polinema.png"))
         self.logoIconLabel.setScaledContents(True)
         self.logoIconLabel.setAlignment(QtCore.Qt.AlignCenter)
         self.logoIconLabel.setObjectName("logoIconLabel")

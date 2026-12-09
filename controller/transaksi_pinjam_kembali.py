@@ -4,6 +4,8 @@ from ui.transaksi_pinjam_kembali import Ui_TransaksiPinjamKembaliWindow as Trans
 from controller.dialog_transaksi import Dialog_catat_pengembalian
 from controller.common import (
     bind_admin_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_number,
@@ -15,7 +17,7 @@ from model.Transaksi import Transaksi
 
 
 class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
-    PAGE_SIZE = 5
+    ROW_HEIGHT = 38
 
     def __init__(self, on_logout=None, navigate=None, user_info=None):
         super().__init__()
@@ -31,6 +33,8 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
         self._pinjam_filtered = []
         self._page_pengajuan = 1
         self._page_pinjam = 1
+        self._page_size_pengajuan = calc_page_size(self.tablePengajuan, self.ROW_HEIGHT, default_rows=8)
+        self._page_size_pinjam = calc_page_size(self.tablePeminjamanAktif, self.ROW_HEIGHT, default_rows=8)
         self._pengaturan = {"batas_hari": 7, "maks_buku": 3, "tarif_denda": 2000}
 
         bind_admin_sidebar(
@@ -40,6 +44,8 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        bind_table_auto_page(self.tablePengajuan, self._on_pengajuan_resized, row_height=self.ROW_HEIGHT)
+        bind_table_auto_page(self.tablePeminjamanAktif, self._on_pinjam_resized, row_height=self.ROW_HEIGHT)
 
         self.btnSetujui.clicked.connect(self.setujui_pengajuan)
         self.btnTolak.clicked.connect(self.tolak_pengajuan)
@@ -57,23 +63,24 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
 
         self.tampil_tabel()
 
-        if hasattr(self, "tabWidget"):
-            self.tabWidget.setUsesScrollButtons(False)
-            self.tabWidget.tabBar().setExpanding(False)
-            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
-            self.tabWidget.setStyleSheet(
-                self.tabWidget.styleSheet()
-                + "\nQTabBar::tab { padding: 10px 22px; min-width: 200px; }"
+        if hasattr(self, "tabTransaksi"):
+            self.tabTransaksi.setUsesScrollButtons(False)
+            self.tabTransaksi.tabBar().setExpanding(False)
+            self.tabTransaksi.tabBar().setElideMode(QtCore.Qt.ElideNone)
+            self.tabTransaksi.setStyleSheet(
+                self.tabTransaksi.styleSheet()
+                + "\nQTabBar::tab { padding: 10px 22px; min-width: 210px; }"
             )
 
-        if hasattr(self, "tabWidget"):
-            self.tabWidget.setUsesScrollButtons(False)
-            self.tabWidget.tabBar().setExpanding(False)
-            self.tabWidget.tabBar().setElideMode(QtCore.Qt.ElideNone)
-            self.tabWidget.setStyleSheet(
-                self.tabWidget.styleSheet()
-                + "\nQTabBar::tab { padding: 10px 22px; min-width: 200px; }"
-            )
+    def _on_pengajuan_resized(self, new_size):
+        if new_size != self._page_size_pengajuan:
+            self._page_size_pengajuan = new_size
+            self._render_pengajuan()
+
+    def _on_pinjam_resized(self, new_size):
+        if new_size != self._page_size_pinjam:
+            self._page_size_pinjam = new_size
+            self._render_pinjam()
 
     def tampil_tabel(self):
         try:
@@ -127,7 +134,7 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
 
     def _render_pengajuan(self):
         page_rows, self._page_pengajuan, total_pages, start, end = paginate_rows(
-            self._pengajuan_filtered, self._page_pengajuan, self.PAGE_SIZE
+            self._pengajuan_filtered, self._page_pengajuan, self._page_size_pengajuan
         )
         batas_hari = self._pengaturan.get("batas_hari", 7)
         mapped = [
@@ -142,12 +149,12 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
             )
             for r in page_rows
         ]
-        fill_table(self.tablePengajuan, mapped, user_roles=page_rows)
+        fill_table(self.tablePengajuan, mapped, user_roles=page_rows, row_height=self.ROW_HEIGHT)
         total = len(self._pengajuan_filtered)
         if total == 0:
             self.lblInfoPengajuan.setText("Menampilkan 0 dari 0 pengajuan")
         else:
-            self.lblInfoPengajuan.setText(f"Menampilkan {start}-{end} dari {total} pengajuan")
+            self.lblInfoPengajuan.setText(f"Menampilkan {start}-{end} dari {total} pengajuan (Hal {self._page_pengajuan}/{total_pages})")
         self.btnPrevPengajuan.setEnabled(self._page_pengajuan > 1)
         self.btnNextPengajuan.setEnabled(self._page_pengajuan < total_pages)
 
@@ -197,7 +204,7 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
 
     def _render_pinjam(self):
         page_rows, self._page_pinjam, total_pages, start, end = paginate_rows(
-            self._pinjam_filtered, self._page_pinjam, self.PAGE_SIZE
+            self._pinjam_filtered, self._page_pinjam, self._page_size_pinjam
         )
         today = date.today()
         tarif = self._pengaturan.get("tarif_denda", 2000)
@@ -223,12 +230,12 @@ class HalamanTransaksi(QtWidgets.QMainWindow, TransaksiUI):
             ))
             roles.append((r, display_status))
 
-        fill_table(self.tablePeminjamanAktif, mapped, user_roles=roles)
+        fill_table(self.tablePeminjamanAktif, mapped, user_roles=roles, row_height=self.ROW_HEIGHT)
         total = len(self._pinjam_filtered)
         if total == 0:
             self.lblInfoPengembalian.setText("Menampilkan 0 dari 0 transaksi")
         else:
-            self.lblInfoPengembalian.setText(f"Menampilkan {start}-{end} dari {total} transaksi")
+            self.lblInfoPengembalian.setText(f"Menampilkan {start}-{end} dari {total} transaksi (Hal {self._page_pinjam}/{total_pages})")
         self.btnPrevPengembalian.setEnabled(self._page_pinjam > 1)
         self.btnNextPengembalian.setEnabled(self._page_pinjam < total_pages)
 

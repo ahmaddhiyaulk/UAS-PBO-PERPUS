@@ -3,6 +3,8 @@ from PyQt5 import QtWidgets
 from ui.dashboard_anggota import Ui_DashboardAnggotaWindow as AnggotaUI
 from controller.common import (
     bind_anggota_sidebar,
+    bind_table_auto_page,
+    calc_page_size,
     fill_table,
     format_date_str,
     format_number,
@@ -29,8 +31,17 @@ class HalamanAnggota(QtWidgets.QMainWindow, AnggotaUI):
             on_logout=self.on_logout,
             user_info=self.user_info,
         )
+        self._all_rows = []
+        self._row_limit = max(15, calc_page_size(self.tablePeminjaman, 38, default_rows=15))
+        bind_table_auto_page(self.tablePeminjaman, self._on_table_resized, row_height=38)
         self.btnRefresh.clicked.connect(self.tampil_tabel)
         self.tampil_tabel()
+
+    def _on_table_resized(self, new_size):
+        new_limit = max(15, new_size)
+        if new_limit != self._row_limit:
+            self._row_limit = new_limit
+            self._render_table()
 
     def _nim(self):
         return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
@@ -89,4 +100,8 @@ class HalamanAnggota(QtWidgets.QMainWindow, AnggotaUI):
             rows.append((f"TRX-{int(r[1]):03d}", r[6], format_date_str(r[8]), format_date_str(r[9]), st))
         for p in menunggu:
             rows.append((f"PGJ-{int(p[0]):03d}", p[3], format_date_str(p[4]), "-", p[5]))
-        fill_table(self.tablePeminjaman, rows[:15])
+        self._all_rows = rows
+        self._render_table()
+
+    def _render_table(self):
+        fill_table(self.tablePeminjaman, self._all_rows[:self._row_limit])
