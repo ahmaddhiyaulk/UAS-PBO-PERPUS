@@ -181,7 +181,7 @@ QLabel#lblDescKasusDenda {
 /* Main Content QFrame */
 QFrame#frameDendaLaporan {
     background-color: #FFFFFF;
-    border: 1px solid #DCE2EA;
+    border: 1px solid #0b0b0b;
     border-radius: 6px;
 }
 

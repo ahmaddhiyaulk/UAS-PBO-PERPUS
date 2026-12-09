@@ -989,7 +989,7 @@ QPushButton.pageBtn:hover {
             </property>
             <widget class="QWidget" name="tabPengajuan">
              <attribute name="title">
-              <string>Pengajuan Peminjaman (5)</string>
+              <string>Pengajuan Peminjaman</string>
              </attribute>
              <layout class="QVBoxLayout" name="tabPengajuanLayout">
               <property name="spacing">
@@ -1295,7 +1295,7 @@ QPushButton.pageBtn:hover {
             </widget>
             <widget class="QWidget" name="tabPengembalian">
              <attribute name="title">
-              <string>Peminjaman Aktif &amp; Pengembalian (18)</string>
+              <string>Peminjaman Aktif &amp; Pengembalian</string>
              </attribute>
              <layout class="QVBoxLayout" name="tabPengembalianLayout">
               <property name="spacing">

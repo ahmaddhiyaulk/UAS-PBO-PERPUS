@@ -1042,7 +1042,7 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         self.btnPrevPengajuan.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "pageBtn"))
         self.btnNextPengajuan.setText(_translate("TransaksiPinjamKembaliWindow", "Berikutnya >"))
         self.btnNextPengajuan.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "pageBtn"))
-        self.tabTransaksi.setTabText(self.tabTransaksi.indexOf(self.tabPengajuan), _translate("TransaksiPinjamKembaliWindow", "Pengajuan Peminjaman (5)"))
+        self.tabTransaksi.setTabText(self.tabTransaksi.indexOf(self.tabPengajuan), _translate("TransaksiPinjamKembaliWindow", "Pengajuan Peminjaman"))
         self.inputCariPeminjaman.setPlaceholderText(_translate("TransaksiPinjamKembaliWindow", "Cari kode transaksi / NIM / nama anggota / judul buku..."))
         self.inputCariPeminjaman.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "searchInput"))
         self.comboFilterStatusPinjam.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "filterCombo"))
@@ -1144,14 +1144,4 @@ class Ui_TransaksiPinjamKembaliWindow(object):
         self.btnPrevPengembalian.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "pageBtn"))
         self.btnNextPengembalian.setText(_translate("TransaksiPinjamKembaliWindow", "Berikutnya >"))
         self.btnNextPengembalian.setProperty("class", _translate("TransaksiPinjamKembaliWindow", "pageBtn"))
-        self.tabTransaksi.setTabText(self.tabTransaksi.indexOf(self.tabPengembalian), _translate("TransaksiPinjamKembaliWindow", "Peminjaman Aktif & Pengembalian (18)"))
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    TransaksiPinjamKembaliWindow = QtWidgets.QMainWindow()
-    ui = Ui_TransaksiPinjamKembaliWindow()
-    ui.setupUi(TransaksiPinjamKembaliWindow)
-    TransaksiPinjamKembaliWindow.show()
-    sys.exit(app.exec_())
+        self.tabTransaksi.setTabText(self.tabTransaksi.indexOf(self.tabPengembalian), _translate("TransaksiPinjamKembaliWindow", "Peminjaman Aktif & Pengembalian"))
