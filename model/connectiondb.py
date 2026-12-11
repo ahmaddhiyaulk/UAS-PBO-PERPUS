@@ -6,7 +6,7 @@ def get_connection():
         host="127.0.0.1",
         port=3306,
         user="root",
-        password="",
+        password="120285",
         database="perpustakaan_polinema",
         autocommit=True,
     )
