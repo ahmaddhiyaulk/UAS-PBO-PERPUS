@@ -138,7 +138,7 @@ class HalamanKatalogBuku(QtWidgets.QMainWindow, KatalogBukuUI):
         mapped = []
         for r in page_rows:
             stok = int(r[6] or 0)
-            status = "Habis" if stok <= 0 else ("Terbatas" if stok <= 3 else "Tersedia")
+            status = "Habis" if stok <= 0 else ("Terbatas" if stok <= 5 else "Tersedia")
             mapped.append(("", f"BK-{int(r[0]):03d}", r[1], r[2], r[5], r[3] or "-", r[4] or "-", stok, status))
 
         cover_values = [r[10] if len(r) > 10 else None for r in page_rows]

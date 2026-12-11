@@ -31,18 +31,28 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
         )
 
         self.dateAjuan.setDate(QtCore.QDate.currentDate())
-        self.spinLama.setValue(self._pengaturan.get("batas_hari", 7))
+        self.spinLama.setRange(1, 14)
+        self.spinLama.setValue(14)
         self._update_jatuh_tempo()
         self.spinLama.valueChanged.connect(self._update_jatuh_tempo)
         self.dateAjuan.dateChanged.connect(self._update_jatuh_tempo)
+        if hasattr(self, "dateJatuhTempo"):
+            self.dateJatuhTempo.setReadOnly(False)
+            self.dateJatuhTempo.setEnabled(True)
+            self.dateJatuhTempo.dateChanged.connect(self._sync_lama_from_jatuh_tempo)
 
         self.btnTambahBuku.clicked.connect(self.tambah_buku)
         self.btnUbahBuku.clicked.connect(self.ubah_buku)
         self.btnHapusBuku.clicked.connect(self.hapus_buku)
         self.btnKirimAjuan.clicked.connect(self.simpan_pengajuan)
         self.btnReset.clicked.connect(self.reset_form)
-        self.btnUbahPengajuan.clicked.connect(self.ubah_pengajuan)
-        self.btnBatalkanPengajuan.clicked.connect(self.batalkan_pengajuan)
+        self.btnUbahPengajuan.setVisible(False)
+        self.btnBatalkanPengajuan.setVisible(False)
+        self._apply_button_icons()
+        self._lama_per_pgj = {}
+        if hasattr(self, "tablePengajuan"):
+            self.tablePengajuan.setMinimumHeight(200)
+            self.tablePengajuan.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
 
         self._render_keranjang()
         self.tampil_pengajuan()
@@ -59,6 +69,29 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
 
     def _nim(self):
         return self.user_info.get("nim_nip") or self.user_info.get("id_anggota") or self.username
+
+    def _sync_lama_from_jatuh_tempo(self):
+        if hasattr(self, "dateJatuhTempo"):
+            days = self.dateAjuan.date().daysTo(self.dateJatuhTempo.date())
+            days = max(1, min(14, days))
+            self.spinLama.blockSignals(True)
+            self.spinLama.setValue(days)
+            self.spinLama.blockSignals(False)
+
+    def _apply_button_icons(self):
+        style = self.style()
+        icon_map = [
+            (self.btnTambahBuku, QtWidgets.QStyle.SP_FileDialogNewFolder),
+            (self.btnUbahBuku, QtWidgets.QStyle.SP_FileDialogDetailedView),
+            (self.btnHapusBuku, QtWidgets.QStyle.SP_TrashIcon),
+            (self.btnUbahPengajuan, QtWidgets.QStyle.SP_BrowserReload),
+            (self.btnBatalkanPengajuan, QtWidgets.QStyle.SP_DialogCancelButton),
+            (self.btnKirimAjuan, QtWidgets.QStyle.SP_DialogApplyButton),
+        ]
+        for btn, sp in icon_map:
+            if btn is not None:
+                btn.setIcon(style.standardIcon(sp))
+                btn.setIconSize(QtCore.QSize(15, 15))
 
     def _max_kuota(self):
         return self._pengaturan.get("maks_buku", 3)
@@ -186,7 +219,9 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
             QtWidgets.QMessageBox.warning(self, "Error", "Data anggota tidak ditemukan!")
             return
         try:
+            lama_dipilih = self.spinLama.value() if hasattr(self, "spinLama") else 14
             id_pgj = self.transaksi.buat_pengajuan(nim, [b[0] for b in self.keranjang])
+            self._lama_per_pgj[int(id_pgj)] = lama_dipilih
             QtWidgets.QMessageBox.information(
                 self, "Sukses", f"Pengajuan PGJ-{int(id_pgj):03d} berhasil dikirim!"
             )
@@ -202,18 +237,49 @@ class HalamanAjukanPeminjaman(QtWidgets.QMainWindow, AjukanPeminjamanUI):
             all_rows = []
 
         pending = [r for r in all_rows if str(r[5]).strip().lower() == "menunggu"]
-        batas_hari = self._pengaturan.get("batas_hari", 7)
+        headers = ["Kode", "Tgl Pengajuan", "Jumlah Buku", "Lama", "Status", "Aksi"]
+        self.tablePengajuan.setColumnCount(len(headers))
+        self.tablePengajuan.setHorizontalHeaderLabels(headers)
         mapped = [
             (
                 f"PGJ-{int(r[0]):03d}",
                 format_date_str(r[4]),
                 f"{r[7]} buku",
-                f"{batas_hari} hari",
+                f"{self._lama_per_pgj.get(int(r[0]), 14)} hari",
                 r[5],
+                "",
             )
             for r in pending
         ]
-        fill_table(self.tablePengajuan, mapped, user_roles=pending)
+        fill_table(self.tablePengajuan, mapped, user_roles=pending, row_height=38)
+        self.tablePengajuan.horizontalHeader().setSectionResizeMode(4, QtWidgets.QHeaderView.Stretch)
+        self.tablePengajuan.horizontalHeader().setSectionResizeMode(5, QtWidgets.QHeaderView.ResizeToContents)
+        for idx, data in enumerate(pending):
+            aksi_w = QtWidgets.QWidget()
+            lay = QtWidgets.QHBoxLayout(aksi_w)
+            lay.setContentsMargins(4, 2, 4, 2)
+            lay.setSpacing(6)
+            btn_u = QtWidgets.QPushButton("Ubah")
+            btn_b = QtWidgets.QPushButton("Batalkan")
+            btn_u.setFixedSize(68, 26)
+            btn_b.setFixedSize(78, 26)
+            btn_u.setCursor(QtCore.Qt.PointingHandCursor)
+            btn_b.setCursor(QtCore.Qt.PointingHandCursor)
+            btn_u.setStyleSheet("QPushButton { background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; border-radius:4px; font-size:12px; font-weight:600; }")
+            btn_b.setStyleSheet("QPushButton { background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; border-radius:4px; font-size:12px; font-weight:600; }")
+            btn_u.clicked.connect(lambda _, r_idx=idx: self._ubah_pengajuan_row(r_idx))
+            btn_b.clicked.connect(lambda _, r_idx=idx: self._batalkan_pengajuan_row(r_idx))
+            lay.addWidget(btn_u)
+            lay.addWidget(btn_b)
+            self.tablePengajuan.setCellWidget(idx, 5, aksi_w)
+
+    def _ubah_pengajuan_row(self, row_idx):
+        self.tablePengajuan.selectRow(row_idx)
+        self.ubah_pengajuan()
+
+    def _batalkan_pengajuan_row(self, row_idx):
+        self.tablePengajuan.selectRow(row_idx)
+        self.batalkan_pengajuan()
 
     def ubah_pengajuan(self):
         row = self.tablePengajuan.currentRow()

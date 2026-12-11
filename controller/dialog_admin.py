@@ -131,13 +131,18 @@ class Dialog_tambah_buku(QtWidgets.QDialog, TambahBukuUI):
         kategori = self.comboKategori.currentData() or self.comboKategori.currentText().strip()
         stok = self.spinStok.value()
 
-        if not judul or not pengarang:
-            QtWidgets.QMessageBox.warning(self, "Error", "Judul Buku dan Pengarang tidak boleh kosong!")
+        if not judul or not pengarang or not penerbit or not self._sampul_source:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Error",
+                "Semua field wajib diisi (Judul Buku, Pengarang, Penerbit, dan Sampul Buku)!",
+            )
             return
 
         try:
             sampul_saved = save_cover_image(self._sampul_source) if self._sampul_source else None
             self.buku.insert_data(id_buku, judul, pengarang, penerbit, tahun, kategori, stok, sampul=sampul_saved)
+            QtWidgets.QMessageBox.information(self, "Berhasil", "Buku berhasil ditambahkan!")
             self.accept()
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Gagal Menyimpan", f"Terjadi kesalahan: {e}")
@@ -212,7 +217,13 @@ class Dialog_tambah_kategori(QtWidgets.QDialog, TambahKategoriUI):
         self.kategori = Kategori()
 
         self.inputKodeKategori.clear()
-        self.inputKodeKategori.setPlaceholderText("Kosongkan untuk kode otomatis")
+        self.inputKodeKategori.setPlaceholderText("Kode otomatis")
+        try:
+            row = self.kategori.fetch_one("SELECT COALESCE(MAX(id_kategori), 0) + 1 FROM kategori")
+            next_id = int(row[0]) if row and row[0] else 1
+            self.inputKodeKategori.setText(f"KT-{next_id:03d}")
+        except Exception:
+            pass
         self.btnSimpan.clicked.connect(self.tambah_data)
         self.btnBatal.clicked.connect(self.reject)
 

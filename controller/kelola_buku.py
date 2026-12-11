@@ -8,6 +8,7 @@ from controller.common import (
     calc_page_size,
     fill_table,
     paginate_rows,
+    style_pagination_buttons,
 )
 from model.Buku import Buku
 
@@ -43,6 +44,7 @@ class HalamanKelolaBuku(QtWidgets.QMainWindow, KelolaBukuUI):
         self.comboKategori.currentTextChanged.connect(self._apply_filter_reset)
         self.btnPrev.clicked.connect(self._prev_page)
         self.btnNext.clicked.connect(self._next_page)
+        style_pagination_buttons(self.btnPrev, self.btnNext)
 
         self.tampil_tabel()
 

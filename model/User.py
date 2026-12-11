@@ -1,4 +1,5 @@
 import hashlib
+from datetime import date
 from model.connectiondb import BaseModel
 
 
@@ -80,7 +81,7 @@ class User(BaseModel):
             SELECT a.nim, a.nama_lengkap, COALESCE(p.nama_prodi, '-'), a.no_hp, a.email, a.tgl_daftar, a.id_prodi
             FROM anggota a
             LEFT JOIN program_studi p ON a.id_prodi = p.id_prodi
-            ORDER BY a.nim ASC
+            ORDER BY a.tgl_daftar DESC, a.nim DESC
         """
         rows = self.fetch_all(sql)
         return [
@@ -111,15 +112,16 @@ class User(BaseModel):
         first = self.fetch_one("SELECT id_prodi FROM program_studi ORDER BY id_prodi ASC LIMIT 1")
         return first[0] if first else 1
 
-    def insert_data(self, id_anggota, nama, nim_nip, prodi, username, password, level="Anggota", no_hp="", email=""):
+    def insert_data(self, id_anggota, nama, nim_nip, prodi, username, password, level="Anggota", no_hp="", email="", tgl_daftar=None):
         nim = str(nim_nip or id_anggota or username).strip()
         id_prodi = self._resolve_prodi_id(prodi)
         pw_hash = hash_password(password)
+        tgl = tgl_daftar or date.today().strftime("%Y-%m-%d")
         sql = """
-            INSERT INTO anggota (nim, nama_lengkap, id_prodi, no_hp, email, password_hash)
-            VALUES (%s, %s, %s, %s, %s, %s)
+            INSERT INTO anggota (nim, nama_lengkap, id_prodi, no_hp, email, password_hash, tgl_daftar)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
         """
-        self.execute(sql, (nim, nama, id_prodi, no_hp or None, email or None, pw_hash))
+        self.execute(sql, (nim, nama, id_prodi, no_hp or None, email or None, pw_hash, tgl))
 
     def delete_data(self, nim):
         self.execute("DELETE FROM anggota WHERE nim = %s", (nim,))

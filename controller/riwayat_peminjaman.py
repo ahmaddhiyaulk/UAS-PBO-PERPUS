@@ -1,5 +1,5 @@
 from datetime import date
-from PyQt5 import QtCore, QtWidgets
+from PyQt5 import QtCore, QtGui, QtWidgets
 from ui.riwayat_peminjaman import Ui_RiwayatPeminjamanWindow as RiwayatUI
 from controller.common import (
     bind_anggota_sidebar,
@@ -42,6 +42,9 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
 
         self.inputCari.textChanged.connect(self._apply_filter_reset)
         self.comboStatus.currentTextChanged.connect(self._apply_filter_reset)
+        for i in range(self.comboStatus.count() - 1, -1, -1):
+            if not self.comboStatus.itemText(i).strip():
+                self.comboStatus.removeItem(i)
         self.btnDetail.clicked.connect(self.lihat_detail)
         self.btnBatalkan.clicked.connect(self.batalkan_pengajuan)
         self.btnPrev.clicked.connect(self._prev_page)
@@ -163,6 +166,25 @@ class HalamanRiwayatPeminjaman(QtWidgets.QMainWindow, RiwayatUI):
             for it in page_rows
         ]
         fill_table(self.tableRiwayat, mapped, user_roles=page_rows, row_height=self.ROW_HEIGHT)
+        if self.tableRiwayat.columnCount() > 1:
+            self.tableRiwayat.horizontalHeader().setSectionResizeMode(1, QtWidgets.QHeaderView.Stretch)
+        status_colors = {
+            "dipinjam": "#1D4ED8",
+            "menunggu": "#D97706",
+            "terlambat": "#DC2626",
+            "dikembalikan": "#16A34A",
+            "dibatalkan": "#64748B",
+            "ditolak": "#991B1B",
+        }
+        for row_idx in range(self.tableRiwayat.rowCount()):
+            item = self.tableRiwayat.item(row_idx, 6)
+            if item:
+                c_hex = status_colors.get(item.text().strip().lower())
+                if c_hex:
+                    item.setForeground(QtGui.QColor(c_hex))
+                    f = item.font()
+                    f.setBold(True)
+                    item.setFont(f)
         total = len(self._filtered_items)
         if total == 0:
             self.lblInfoHalaman.setText("Menampilkan 0 dari 0 data")

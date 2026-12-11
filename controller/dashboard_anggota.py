@@ -34,7 +34,9 @@ class HalamanAnggota(QtWidgets.QMainWindow, AnggotaUI):
         self._all_rows = []
         self._row_limit = max(15, calc_page_size(self.tablePeminjaman, 38, default_rows=15))
         bind_table_auto_page(self.tablePeminjaman, self._on_table_resized, row_height=38)
-        self.btnRefresh.clicked.connect(self.tampil_tabel)
+        self.btnRefresh.setVisible(False)
+        if hasattr(self, "lblInfoBox") and self.lblInfoBox.parentWidget():
+            self.lblInfoBox.parentWidget().setVisible(False)
         self.tampil_tabel()
 
     def _on_table_resized(self, new_size):
@@ -80,12 +82,10 @@ class HalamanAnggota(QtWidgets.QMainWindow, AnggotaUI):
                 f"Pengingat: buku \"{reminder_item[6]}\" jatuh tempo pada {format_date_str(reminder_item[9])}. "
                 "Kembalikan ke petugas untuk menghindari denda."
             )
-        elif dipinjam:
-            self.lblInfoBox.setText(
-                f"Buku \"{dipinjam[0][6]}\" sedang Anda pinjam hingga {format_date_str(dipinjam[0][9])}."
-            )
-        else:
-            self.lblInfoBox.setText("Tidak ada pinjaman aktif yang melewati jatuh tempo.")
+            if self.lblInfoBox.parentWidget():
+                self.lblInfoBox.parentWidget().setVisible(True)
+        elif hasattr(self, "lblInfoBox") and self.lblInfoBox.parentWidget():
+            self.lblInfoBox.parentWidget().setVisible(False)
 
         # tablePeminjaman: Kode, Judul Buku, Tgl Pinjam, Jatuh Tempo, Status
         rows = []

@@ -475,3 +475,16 @@ def fill_table(table, rows, user_roles=None, row_height=38, cover_col=None, cove
 
     if not has_stretch and col_count > 0:
         header.setSectionResizeMode(col_count - 1, QtWidgets.QHeaderView.Stretch)
+
+
+def style_pagination_buttons(*buttons):
+    qss = (
+        "QPushButton { background-color: #1E293B; color: #FFFFFF; border: none; "
+        "border-radius: 6px; padding: 6px 14px; font-weight: 600; font-size: 12px; }"
+        "QPushButton:hover:enabled { background-color: #0F172A; }"
+        "QPushButton:disabled { background-color: #E2E8F0; color: #94A3B8; }"
+    )
+    for btn in buttons:
+        if btn is not None:
+            btn.setStyleSheet(qss)
+            btn.setCursor(QtCore.Qt.PointingHandCursor)

@@ -10,6 +10,7 @@ from controller.common import (
     format_number,
     paginate_rows,
     parse_date,
+    style_pagination_buttons,
 )
 from model.User import User
 from model.Transaksi import Transaksi
@@ -46,6 +47,36 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
         self.btnPrev.clicked.connect(self._prev_page)
         self.btnNext.clicked.connect(self._next_page)
 
+        self._setup_table_columns()
+        self._setup_reset_button()
+        style_pagination_buttons(self.btnPrev, self.btnNext)
+        self.tampil_tabel()
+
+    def _setup_table_columns(self):
+        headers = ["NIM", "Nama Lengkap", "Program Studi", "No. HP", "Email", "Tgl Daftar", "Status"]
+        self.tableAnggota.setColumnCount(len(headers))
+        self.tableAnggota.setHorizontalHeaderLabels(headers)
+
+    def _setup_reset_button(self):
+        self.btnResetFilter = QtWidgets.QPushButton("Reset Filter", self.mainCard)
+        self.btnResetFilter.setMinimumSize(QtCore.QSize(110, 34))
+        self.btnResetFilter.setCursor(QtCore.Qt.PointingHandCursor)
+        self.btnResetFilter.setStyleSheet(
+            "QPushButton { background-color: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; "
+            "border-radius: 6px; padding: 0 12px; font-weight: 600; font-size: 12px; }"
+            "QPushButton:hover { background-color: #E2E8F0; }"
+        )
+        self.btnResetFilter.clicked.connect(self._reset_filter)
+        self.toolbarLayout.addWidget(self.btnResetFilter)
+
+    def _reset_filter(self):
+        self.inputCariAnggota.blockSignals(True)
+        self.comboFilterProdi.blockSignals(True)
+        self.inputCariAnggota.clear()
+        self.comboFilterProdi.setCurrentIndex(0)
+        self.inputCariAnggota.blockSignals(False)
+        self.comboFilterProdi.blockSignals(False)
+        self._page = 1
         self.tampil_tabel()
 
     def _on_table_resized(self, new_size):
@@ -75,6 +106,17 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
         self.lblValMeminjam.setText(format_number(len(peminjam_aktif)))
         self.lblValProdi.setText(format_number(len(prodi_rows) or 7))
 
+        if prodi_rows:
+            current_prodi = self.comboFilterProdi.currentText()
+            self.comboFilterProdi.blockSignals(True)
+            self.comboFilterProdi.clear()
+            self.comboFilterProdi.addItem("Semua Prodi")
+            for _, nama_prodi in prodi_rows:
+                self.comboFilterProdi.addItem(str(nama_prodi))
+            idx = self.comboFilterProdi.findText(current_prodi)
+            self.comboFilterProdi.setCurrentIndex(idx if idx >= 0 else 0)
+            self.comboFilterProdi.blockSignals(False)
+
         self._apply_filter(reset_page=False)
 
     def _apply_filter_reset(self):
@@ -103,10 +145,18 @@ class HalamanKelolaAnggota(QtWidgets.QMainWindow, KelolaAnggotaUI):
         page_rows, self._page, total_pages, start, end = paginate_rows(
             self._filtered_rows, self._page, self._page_size
         )
-        mapped = [
-            (r["nim_nip"], r["nama"], r["prodi"], r["no_hp"], r["email"])
-            for r in page_rows
-        ]
+        today = date.today()
+        mapped = []
+        for r in page_rows:
+            d = parse_date(r.get("tgl_daftar"))
+            tgl_str = d.strftime("%d-%m-%Y") if d else "-"
+            if d and d.year == today.year and d.month == today.month:
+                status = "Baru"
+            elif d:
+                status = "Lama"
+            else:
+                status = "-"
+            mapped.append((r["nim_nip"], r["nama"], r["prodi"], r["no_hp"], r["email"], tgl_str, status))
         user_roles = [r["id_anggota"] for r in page_rows]
         fill_table(self.tableAnggota, mapped, user_roles=user_roles, row_height=self.ROW_HEIGHT)
 

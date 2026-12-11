@@ -1,5 +1,6 @@
-import csv
-from PyQt5 import QtCore, QtWidgets
+import html
+from datetime import date
+from PyQt5 import QtCore, QtGui, QtPrintSupport, QtWidgets
 from ui.denda_dan_laporan import Ui_DendaDanLaporanWindow as DendaLaporanUI
 from controller.dialog_transaksi import Dialog_catat_pembayaran_denda
 from controller.common import (
@@ -12,6 +13,7 @@ from controller.common import (
     format_rupiah,
     paginate_rows,
     parse_date,
+    style_pagination_buttons,
 )
 from model.Transaksi import Transaksi
 from model.Buku import Buku
@@ -50,8 +52,10 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         self.comboFilterStatusDenda.currentTextChanged.connect(self._filter_denda_reset)
         self.btnPrevDenda.clicked.connect(self._prev_denda)
         self.btnNextDenda.clicked.connect(self._next_denda)
+        style_pagination_buttons(self.btnPrevDenda, self.btnNextDenda)
 
         self.btnTampilkanLaporan.clicked.connect(self.tampilkan_laporan)
+        self.btnExportCsv.setText("Export Excel")
         self.btnExportCsv.clicked.connect(self.export_csv)
 
         self.tampil_tabel()
@@ -247,24 +251,59 @@ class HalamanDendaLaporan(QtWidgets.QMainWindow, DendaLaporanUI):
         self.lblInfoLaporan.setText(f"Menampilkan {len(rows)} baris hasil filter")
 
     def export_csv(self):
+        import csv
         path, _ = QtWidgets.QFileDialog.getSaveFileName(
-            self, "Simpan Laporan CSV", "laporan_perpustakaan.csv", "CSV Files (*.csv)"
+            self,
+            "Simpan Laporan Excel",
+            "laporan_peminjaman_perpustakaan.csv",
+            "Excel CSV Files (*.csv)",
         )
         if not path:
             return
+        if not path.lower().endswith(".csv"):
+            path += ".csv"
+
         try:
-            with open(path, "w", newline="", encoding="utf-8") as f:
+            detail_rows = self.transaksi.select_detail_transaksi()
+            buku_kat = {str(b[0]): str(b[6] or "-") for b in self.buku.select_data_tabel()}
+            d_dari = self.dateDari.date().toPyDate()
+            d_sampai = self.dateSampai.date().toPyDate()
+
+            headers = [
+                "No",
+                "No Anggota (NIM)",
+                "Nama Peminjam",
+                "Kategori Buku",
+                "Judul Buku yang Dipinjam",
+                "Tanggal Peminjaman",
+                "Tanggal Pengembalian",
+                "Denda",
+            ]
+            rows_data = []
+            no = 1
+            for r in detail_rows:
+                tgl_p = parse_date(r[8])
+                if tgl_p and not (d_dari <= tgl_p <= d_sampai):
+                    continue
+                nim = str(r[3] or "-")
+                nama = str(r[4] or "-")
+                kategori = buku_kat.get(str(r[5]), "-")
+                judul = str(r[6] or "-")
+                tgl_pinjam = format_date_str(r[8]) if r[8] else "-"
+                tgl_kembali = format_date_str(r[10]) if r[10] else "-"
+                denda_val = int(r[11] or 0)
+                denda_str = format_rupiah(denda_val) if denda_val > 0 else "-"
+                rows_data.append([str(no), nim, nama, kategori, judul, tgl_pinjam, tgl_kembali, denda_str])
+                no += 1
+
+            with open(path, "w", newline="", encoding="utf-8-sig") as f:
                 writer = csv.writer(f)
-                headers = [
-                    self.tableLaporan.horizontalHeaderItem(c).text()
-                    for c in range(self.tableLaporan.columnCount())
-                ]
+                writer.writerow(["LAPORAN PINJAMAN KOLEKSI PERPUSTAKAAN POLINEMA"])
+                writer.writerow([f"Periode: {d_dari.strftime('%d-%m-%Y')} s/d {d_sampai.strftime('%d-%m-%Y')}"])
+                writer.writerow([])
                 writer.writerow(headers)
-                for r in range(self.tableLaporan.rowCount()):
-                    writer.writerow([
-                        self.tableLaporan.item(r, c).text() if self.tableLaporan.item(r, c) else ""
-                        for c in range(self.tableLaporan.columnCount())
-                    ])
-            QtWidgets.QMessageBox.information(self, "Sukses", f"Laporan berhasil diekspor ke:\n{path}")
+                writer.writerows(rows_data)
+
+            QtWidgets.QMessageBox.information(self, "Sukses", f"Laporan Excel (CSV) berhasil diekspor ke:\n{path}")
         except Exception as e:
             QtWidgets.QMessageBox.warning(self, "Gagal Export", f"Terjadi kesalahan: {e}")

@@ -41,7 +41,42 @@ class HalamanDendaAnggota(QtWidgets.QMainWindow, DendaAnggotaUI):
         self.btnPrev.clicked.connect(self._prev_page)
         self.btnNext.clicked.connect(self._next_page)
 
+        self._setup_denda_reminder()
         self.tampil_tabel()
+
+    def _setup_denda_reminder(self):
+        for w in self.findChildren(QtWidgets.QFrame):
+            if w is not self and w.objectName() in ("infoBanner", "bannerInfo", "frameInfo"):
+                w.setVisible(False)
+        for lbl in self.findChildren(QtWidgets.QLabel):
+            if "Denda dihitung Rp 2.000" in lbl.text() and lbl.parentWidget() is not None:
+                lbl.parentWidget().setVisible(False)
+
+        note = QtWidgets.QFrame(self)
+        note.setStyleSheet(
+            "QFrame { background-color: #FEF2F2; border: 2px solid #DC2626; border-radius: 8px; padding: 6px 12px; }"
+            "QLabel { border: none; background: transparent; color: #7F1D1D; font-size: 13px; }"
+        )
+        lay = QtWidgets.QVBoxLayout(note)
+        lay.setContentsMargins(4, 2, 4, 2)
+        lay.setSpacing(2)
+
+        title = QtWidgets.QLabel("PERHATIAN: KETENTUAN & PEMBAYARAN DENDA", note)
+        title.setStyleSheet("font-weight: 700; font-size: 14px; color: #991B1B;")
+        body = QtWidgets.QLabel(
+            "• Penyebab Denda: Keterlambatan pengembalian buku melewati tanggal jatuh tempo (Rp 2.000/hari per buku).\n"
+            "• Cara Pembayaran: Pembayaran denda dilakukan langsung di meja petugas perpustakaan dan dicatat oleh petugas.\n"
+            "• Pengingat: Harap mengembalikan buku sebelum atau tepat pada tanggal jatuh tempo untuk menghindari denda.",
+            note,
+        )
+        body.setWordWrap(True)
+        lay.addWidget(title)
+        lay.addWidget(body)
+
+        if hasattr(self, "contentLayout"):
+            self.contentLayout.insertWidget(1, note)
+        elif hasattr(self, "mainCard") and self.mainCard.layout():
+            self.mainCard.layout().insertWidget(0, note)
 
     def _on_table_resized(self, new_size):
         if new_size != self._page_size:
